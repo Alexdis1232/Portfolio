@@ -26,7 +26,7 @@ export function CustomCursor() {
     const root = rootRef.current;
     if (!root) return;
 
-    document.body.classList.add("custom-cursor-active");
+    document.documentElement.classList.add("custom-cursor-active");
 
     let x = 0;
     let y = 0;
@@ -37,11 +37,25 @@ export function CustomCursor() {
       root.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
     };
 
+    const hide = () => {
+      root.style.opacity = "0";
+    };
+
     const handleMouseMove = (event: MouseEvent) => {
       x = event.clientX;
       y = event.clientY;
+      // macOS не даёт неактивному окну прятать системный курсор, но mousemove
+      // туда всё равно приходит. Без этой проверки поверх стрелки рисовалась точка.
+      if (!document.hasFocus()) {
+        hide();
+        return;
+      }
       root.style.opacity = "1";
       if (!rafId) rafId = requestAnimationFrame(paint);
+    };
+
+    const handleMouseOut = (event: MouseEvent) => {
+      if (!event.relatedTarget) hide();
     };
 
     const handleViewHover = (event: Event) => {
@@ -56,11 +70,15 @@ export function CustomCursor() {
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("blur", hide);
+    document.addEventListener("mouseout", handleMouseOut);
     window.addEventListener(CURSOR_VIEW_HOVER_EVENT, handleViewHover);
 
     return () => {
-      document.body.classList.remove("custom-cursor-active");
+      document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("blur", hide);
+      document.removeEventListener("mouseout", handleMouseOut);
       window.removeEventListener(CURSOR_VIEW_HOVER_EVENT, handleViewHover);
       if (rafId) cancelAnimationFrame(rafId);
     };
