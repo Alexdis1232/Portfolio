@@ -22,12 +22,6 @@ export function CustomCursor() {
     setViewHover(false);
   }, [pathname]);
 
-  // Сама точка теперь системный курсор (картинка в CSS), поэтому стрелка и точка
-  // не могут показаться вместе. Скрываем её только пока над карточкой виден пузырь.
-  useEffect(() => {
-    document.documentElement.classList.toggle("cursor-view-hover", viewHover);
-  }, [viewHover]);
-
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -81,7 +75,7 @@ export function CustomCursor() {
     window.addEventListener(CURSOR_VIEW_HOVER_EVENT, handleViewHover);
 
     return () => {
-      document.documentElement.classList.remove("custom-cursor-active", "cursor-view-hover");
+      document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("blur", hide);
       document.removeEventListener("mouseout", handleMouseOut);
@@ -115,6 +109,20 @@ export function CustomCursor() {
           WebkitBackdropFilter: viewHover ? "blur(16px)" : undefined,
         }}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src="/road.svg"
+          alt=""
+          width={CURSOR_SIZE}
+          height={CURSOR_SIZE}
+          draggable={false}
+          decoding="async"
+          initial={false}
+          animate={{ opacity: viewHover ? 0 : 1, scale: viewHover ? 0.4 : 1 }}
+          transition={{ duration: 0.15 }}
+          className="absolute"
+          style={{ width: CURSOR_SIZE, height: CURSOR_SIZE }}
+        />
 
         <motion.span
           initial={false}

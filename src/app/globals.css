@@ -13,20 +13,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Точка рисуется как системный курсор, а не отдельным элементом поверх стрелки. */
   html.custom-cursor-active,
   html.custom-cursor-active *,
   html.custom-cursor-active *::before,
   html.custom-cursor-active *::after {
-    cursor: url("/cursor-dot.png") 8 8, auto !important;
-    cursor: -webkit-image-set(url("/cursor-dot.png") 1x, url("/cursor-dot@2x.png") 2x) 8 8, auto !important;
-    cursor: image-set(url("/cursor-dot.png") 1x, url("/cursor-dot@2x.png") 2x) 8 8, auto !important;
-  }
-
-  html.custom-cursor-active.cursor-view-hover,
-  html.custom-cursor-active.cursor-view-hover *,
-  html.custom-cursor-active.cursor-view-hover *::before,
-  html.custom-cursor-active.cursor-view-hover *::after {
     cursor: none !important;
   }
 
