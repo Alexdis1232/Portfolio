@@ -18,9 +18,8 @@
   html.custom-cursor-active *,
   html.custom-cursor-active *::before,
   html.custom-cursor-active *::after {
+    /* Только простой url(): image-set в cursor в Chrome на Mac может не отрисоваться вовсе. */
     cursor: url("/cursor-dot.png") 8 8, auto !important;
-    cursor: -webkit-image-set(url("/cursor-dot.png") 1x, url("/cursor-dot@2x.png") 2x) 8 8, auto !important;
-    cursor: image-set(url("/cursor-dot.png") 1x, url("/cursor-dot@2x.png") 2x) 8 8, auto !important;
   }
 
   html.custom-cursor-active.cursor-view-hover,
