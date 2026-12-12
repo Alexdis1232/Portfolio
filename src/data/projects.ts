@@ -6,6 +6,8 @@ export type ProjectInfo = {
 export type Project = {
   slug?: string;
   heroImage: string;
+  /** Видео вместо картинки-обложки; heroImage тогда служит постером. */
+  heroVideo?: string;
   heroAlt: string;
   logo: string;
   company: string;
@@ -17,7 +19,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "faberlic",
-    heroImage: "/faberlichero.png",
+    heroImage: "/faberlichero-poster.jpg",
+    heroVideo: "/faberlichero.mp4",
     heroAlt: "Faberlic project preview",
     logo: "/faberlic.png",
     company: "Faberlic",
