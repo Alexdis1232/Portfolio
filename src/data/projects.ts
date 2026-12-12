@@ -34,7 +34,8 @@ export const projects: Project[] = [
   },
   {
     slug: "kabinetpv",
-    heroImage: "/kabinetpvhero.png",
+    heroImage: "/kabinetpvhero-poster.jpg",
+    heroVideo: "/kabinetpvhero.mp4",
     heroAlt: "Кабинет ПВ project preview",
     logo: "/kabinetpv.png",
     company: "Кабинет ПВ",
