@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 import { useProjectHoverSound } from "@/hooks/useProjectHoverSound";
@@ -23,27 +23,61 @@ function isCoarsePointerDevice() {
   return typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches;
 }
 
+/**
+ * Plays the hero video only while at least half of it is on screen: it starts
+ * from the beginning each time it scrolls into view and pauses when it leaves.
+ */
+function useScrollPlayback() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let wasHidden = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.5) {
+          if (wasHidden) video.currentTime = 0;
+          wasHidden = false;
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+          if (!entry.isIntersecting) wasHidden = true;
+        }
+      },
+      { threshold: [0, 0.5] },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return ref;
+}
+
 const PROJECT_HERO_WIDTH = 470;
 const PROJECT_HERO_HEIGHT = 389;
 
 function ProjectCardContent({ project, index }: { project: Project; index: number }) {
   const inProgress = Boolean(project.slug && IN_PROGRESS_SLUGS.has(project.slug));
+  const videoRef = useScrollPlayback();
 
   return (
     <>
       <div className="relative sm:contents">
         {project.heroVideo ? (
           <motion.video
+            ref={videoRef}
             src={project.heroVideo}
             poster={project.heroImage}
             aria-label={project.heroAlt}
             width={PROJECT_HERO_WIDTH}
             height={PROJECT_HERO_HEIGHT}
-            autoPlay
             loop
             muted
             playsInline
-            preload={index === 0 ? "auto" : "metadata"}
+            preload="metadata"
             whileHover={{ rotate: 10 }}
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="aspect-[470/389] h-auto w-full rounded-[24px] object-cover sm:rounded-[40px] lg:h-[389px] lg:w-[470px] lg:max-w-none lg:shrink-0"
