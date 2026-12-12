@@ -32,17 +32,35 @@ function ProjectCardContent({ project, index }: { project: Project; index: numbe
   return (
     <>
       <div className="relative sm:contents">
-        <motion.img
-          src={project.heroImage}
-          alt={project.heroAlt}
-          width={PROJECT_HERO_WIDTH}
-          height={PROJECT_HERO_HEIGHT}
-          loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
-          whileHover={{ rotate: 10 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="aspect-[470/389] h-auto w-full rounded-[24px] object-cover sm:rounded-[40px] lg:h-[389px] lg:w-[470px] lg:max-w-none lg:shrink-0"
-        />
+        {project.heroVideo ? (
+          <motion.video
+            src={project.heroVideo}
+            poster={project.heroImage}
+            aria-label={project.heroAlt}
+            width={PROJECT_HERO_WIDTH}
+            height={PROJECT_HERO_HEIGHT}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload={index === 0 ? "auto" : "metadata"}
+            whileHover={{ rotate: 10 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="aspect-[470/389] h-auto w-full rounded-[24px] object-cover sm:rounded-[40px] lg:h-[389px] lg:w-[470px] lg:max-w-none lg:shrink-0"
+          />
+        ) : (
+          <motion.img
+            src={project.heroImage}
+            alt={project.heroAlt}
+            width={PROJECT_HERO_WIDTH}
+            height={PROJECT_HERO_HEIGHT}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            whileHover={{ rotate: 10 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="aspect-[470/389] h-auto w-full rounded-[24px] object-cover sm:rounded-[40px] lg:h-[389px] lg:w-[470px] lg:max-w-none lg:shrink-0"
+          />
+        )}
         {inProgress ? (
           <span className="absolute left-3 top-3 rounded-full bg-[#F0F0F0] px-3 py-1.5 text-[13px] font-medium text-[#0F0F0F] sm:hidden">
             В процессе...
