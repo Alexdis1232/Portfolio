@@ -44,7 +44,7 @@ export const projects: Project[] = [
     company: "Кабинет ПВ",
     number: "(02)",
     title: "Как редизайн сценария снял нагрузку сотрудникам на 35%",
-    badges: ["6k+ точек ПВ", "Замена POS-терминала"],
+    badges: ["6k+ точек ПВ", "Скан и выдача"],
     info: [
       { label: "Год", value: "©2025" },
       { label: "Девайс", value: "Mobile" },
