@@ -13,6 +13,8 @@ export type Project = {
   company: string;
   number: string;
   title: string;
+  /** Шильдики с ключевыми фактами о продукте под заголовком карточки. */
+  badges?: string[];
   info: ProjectInfo[];
 };
 
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     company: "Faberlic",
     number: "(01)",
     title: "Как привлекла пользователей делать больше заказов персональной скидкой",
+    badges: ["MAU 1M", "#1 MLM в России", "Приложение в 11 странах"],
     info: [
       { label: "Год", value: "©2025" },
       { label: "Девайс", value: "Mobile" },

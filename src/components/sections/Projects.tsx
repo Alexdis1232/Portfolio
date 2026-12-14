@@ -134,6 +134,19 @@ function ProjectCardContent({ project, index }: { project: Project; index: numbe
               project.title
             )}
           </h3>
+
+          {project.badges?.length ? (
+            <ul className="mt-4 flex flex-wrap gap-2 sm:mt-5">
+              {project.badges.map((badge) => (
+                <li
+                  key={badge}
+                  className="whitespace-nowrap rounded-full border border-[#E0E0E0] px-3 py-1.5 text-[13px] leading-none text-[#0F0F0F] sm:px-4 sm:py-2 sm:text-[14px]"
+                >
+                  {badge}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="mt-8 flex w-full flex-nowrap items-start justify-between gap-2 lg:mt-0">
