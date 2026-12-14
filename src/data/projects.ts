@@ -43,7 +43,7 @@ export const projects: Project[] = [
     logo: "/kabinetpv.png",
     company: "Кабинет ПВ",
     number: "(02)",
-    title: "Как редизайн сценария снял нагрузку сотрудникам на 35%",
+    title: "Как упростила оформление претензий для\u00A0сотрудников",
     badges: ["6k+ точек ПВ", "Скан и выдача"],
     info: [
       { label: "Год", value: "©2025" },
