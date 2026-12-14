@@ -136,7 +136,7 @@ function ProjectCardContent({ project, index }: { project: Project; index: numbe
           </h3>
 
           {project.badges?.length ? (
-            <ul className="mt-4 flex flex-wrap gap-2 sm:mt-5">
+            <ul className="mt-4 flex flex-wrap gap-1 sm:mt-5">
               {project.badges.map((badge) => (
                 <li
                   key={badge}
