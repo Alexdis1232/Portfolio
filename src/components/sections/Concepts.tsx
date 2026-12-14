@@ -655,7 +655,7 @@ function ConceptCardItem({ concept }: { concept: ConceptCard }) {
           }}
         >
           <h2
-            className="font-sexsmith text-left text-[22px] font-normal text-[#0F0F0F] sm:text-[28px]"
+            className="font-sexsmith text-left text-[22px] font-normal text-[#0F0F0F] max-sm:leading-[20px] sm:text-[28px]"
             style={{ fontFamily: "'Sexsmith', serif", margin: 0 }}
           >
             {concept.title}
