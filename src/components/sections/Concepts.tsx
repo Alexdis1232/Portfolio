@@ -299,7 +299,7 @@ const moreMediaClass: Record<string, string> = {
 
 const displayNumberMap: Record<string, string> = {
   "(04)": "(01)",
-  "(14)": "(02)",
+  "(05)": "(02)",
   "(01)": "(03)",
   "(02)": "(04)",
   "(03)": "(05)",
@@ -311,7 +311,7 @@ const displayNumberMap: Record<string, string> = {
   "(11)": "(11)",
   "(12)": "(12)",
   "(13)": "(13)",
-  "(05)": "(14)",
+  "(14)": "(14)",
 };
 
 function ConceptFrame({
@@ -712,7 +712,7 @@ function ConceptsMobileLayout() {
       </div>
 
       <ConceptCardWrapper
-        concept={moreByNumber["(14)"]}
+        concept={primaryByNumber["(05)"]}
         className="col-span-2 w-full"
         mobileCentered={false}
       />
@@ -742,9 +742,9 @@ function ConceptsMobileLayout() {
           style={{ marginTop: "calc((100vw - 2rem) * -0.39)" }}
         />
 
-        {/* 6 ряд: Discover places (05) на всю ширину */}
+        {/* 6 ряд: Bank for business (14) на всю ширину */}
         <ConceptCardWrapper
-          concept={primaryByNumber["(05)"]}
+          concept={moreByNumber["(14)"]}
           className="col-span-2 w-full"
           mobileCentered={false}
         />
@@ -761,7 +761,7 @@ function ConceptsDesktopLayout() {
       <div className="grid grid-cols-3 items-start gap-6">
         {[
           primaryByNumber["(04)"],
-          moreByNumber["(14)"],
+          primaryByNumber["(05)"],
           primaryByNumber["(01)"],
           primaryByNumber["(02)"],
           primaryByNumber["(03)"],
@@ -770,7 +770,7 @@ function ConceptsDesktopLayout() {
             key={concept.number}
             concept={concept}
             mobileCentered={false}
-            className={concept.number === "(14)" ? "col-span-2" : undefined}
+            className={concept.number === "(05)" ? "col-span-2" : undefined}
           />
         ))}
       </div>
@@ -826,7 +826,7 @@ function ConceptsDesktopLayout() {
             />
           </div>
           <ConceptCardWrapper
-            concept={primaryByNumber["(05)"]}
+            concept={moreByNumber["(14)"]}
             mobileCentered={false}
             className="self-start"
           />
