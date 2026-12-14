@@ -18,7 +18,7 @@
 - [Кейс: Кабинет ПВ](https://portfolio-mu-sepia-70.vercel.app/projects/kabinetpv):
   мобильное приложение для сотрудников пунктов выдачи Faberlic
 - [Кейс: Kinpet](https://portfolio-mu-sepia-70.vercel.app/projects/kinpet):
-  увеличение конверсии на 8% в подбор питомца
+  увеличение конверсии на 8% в просмотр объявлений
 
 ## Контакты
 
