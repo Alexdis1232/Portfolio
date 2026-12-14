@@ -58,7 +58,7 @@ export const projects: Project[] = [
     logo: "/kinpet.png",
     company: "Kinpet",
     number: "(03)",
-    title: "Как увеличила конверсию на 8% в подбор питомца",
+    title: "Как увеличила конверсию на 8% в просмотр объявлений",
     badges: ["25k+ питомцев", "Топ 3 Pets"],
     info: [
       { label: "Год", value: "©2024" },

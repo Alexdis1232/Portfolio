@@ -128,7 +128,7 @@ function ProjectCardContent({ project, index }: { project: Project; index: numbe
               <>
                 Как увеличила конверсию на 8%{" "}
                 <br className="lg:hidden" />
-                в подбор питомца
+                в{"\u00A0"}просмотр объявлений
               </>
             ) : (
               project.title
