@@ -79,14 +79,6 @@ const projectInfo = [
   { label: "Год", value: "©2025" },
 ];
 
-const resultItems = [
-  {
-    key: "errors",
-    label: "Пользовательские ошибки",
-    value: "-35%",
-  },
-];
-
 const contextBlocks = [
   {
     label: "Проблема",
@@ -571,37 +563,15 @@ export function KabinetPvCaseStudy() {
         <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8">
           <ScrollReveal className="w-full">
             <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-              Перенос сценария создания претензий в мобильное приложение
-              позволил сотрудникам ПВЗ работать с претензиями не переключаясь
-              на десктоп. Пошаговый сценарий и разделение статусов сократили
-              время прохождения задачи и снизили количество пользовательских
-              ошибок на 35%
+              Перенос сценария в мобильное приложение позволил сотрудникам
+              оформлять претензии с телефона, не переключаясь на десктоп.
+              Юзабилити-тест с 7 респондентами подсветил две проблемы: не был
+              виден лимит количества товара и терялись черновики. Обе исправила
+              до передачи макетов в разработку
             </p>
           </ScrollReveal>
         </div>
 
-        <ScrollReveal className="mt-10 sm:mt-12">
-          <div className="grid w-full grid-cols-1 gap-3">
-            {resultItems.map((item) => (
-              <div
-                key={item.key}
-                className="min-w-0 rounded-[20px] bg-[#F5F5F5] px-3 py-4 text-left sm:rounded-[24px] sm:px-6 sm:py-6"
-              >
-                <p className="text-[12px] leading-[1.4] text-[#6D6868] sm:text-[19px] sm:leading-[1.65]">
-                  {item.label}
-                </p>
-                <div className="mt-2 sm:mt-3">
-                  <span
-                    className="font-sexsmith text-[26px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-                    style={sexsmithStyle}
-                  >
-                    {item.value}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </ScrollReveal>
       </section>
 
       <ScrollReveal
