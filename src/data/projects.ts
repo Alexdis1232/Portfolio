@@ -28,7 +28,7 @@ export const projects: Project[] = [
     company: "Faberlic",
     number: "(01)",
     title: "Как привлекла пользователей делать больше заказов персональной скидкой",
-    badges: ["#1 MLM в России", "В 11 странах"],
+    badges: ["#1 MLM в России", "В 12 странах"],
     info: [
       { label: "Год", value: "©2025" },
       { label: "Девайс", value: "Mobile" },
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     company: "Кабинет ПВ",
     number: "(02)",
     title: "Как редизайн сценария снял нагрузку сотрудникам на 35%",
-    badges: ["6 тыс. + точек выдачи", "Замена POS-терминала"],
+    badges: ["6k+ точек ПВ", "Замена POS-терминала"],
     info: [
       { label: "Год", value: "©2025" },
       { label: "Девайс", value: "Mobile" },
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     company: "Kinpet",
     number: "(03)",
     title: "Как увеличила конверсию на 8% в подбор питомца",
-    badges: ["25 тыс. + питомцев", "Топ 3 Pets"],
+    badges: ["25k+ питомцев", "Топ 3 Pets"],
     info: [
       { label: "Год", value: "©2024" },
       { label: "Девайс", value: "Desktop" },
