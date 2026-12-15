@@ -98,38 +98,132 @@ const contextBlocks = [
   },
 ];
 
-const oldVersionProblems = [
+const researchProblems = [
   {
-    image: "/pretenzia.png",
-    caption: "Карточка заказа",
+    image: "/kabinetpv/problem-1-pretenzia.png",
     title: "Точка входа не очевидна",
     text: "Точка входа в создание претензии была спрятана в выпадающем меню внутри карточки заказа. Сотрудник, который видит этот интерфейс впервые, просто не знает, куда нажать — и либо тратит время на поиск, либо обращается за помощью к коллегам.",
+    hypotheses: [
+      "Если вынести вход в претензии отдельным пунктом в карточку заказа, сотрудник сразу поймёт, где их оформить, и не будет искать функцию в меню.",
+    ],
   },
   {
-    image: "/forma.png",
-    caption: "Форма создания претензии",
+    image: "/kabinetpv/problem-2-forma.png",
     title: "Перегруженная форма на одном экране",
     text: "Форма открывается модальным окном со всеми полями сразу — тип, товар, действие, количество, причина, описание. На мобильном экране это создаёт высокую когнитивную нагрузку и повышает риск пропустить обязательное поле.",
+    hypotheses: [
+      "Если разбить форму создания претензии на отдельные шаги, сотрудник будет фокусироваться на одной задаче за раз и реже допускать ошибки.",
+    ],
   },
   {
-    image: "/sohranit.png",
-    caption: "Заполненная форма",
-    title: "Длинный путь до утверждения претензии",
-    text: "После заполнения формы претензия автоматически сохранялась в черновики. Чтобы утвердить её, нужно было снова открыть претензию, и только внутри нажать кнопку утверждения. Лишний шаг, который замедлял работу, особенно при большом количестве претензий.",
+    image: "/kabinetpv/problem-3-sohranit.png",
+    title: "Нет видимости состояния системы",
+    text: "Если сотрудник закрывал незавершённую претензию, она автоматически сохранялась в черновики, но система об этом не сообщала. Было непонятно, сохранились ли данные и где их искать.",
+    hypotheses: [
+      "Если при закрытии незавершённой претензии показывать тост-уведомление об автосохранении, сотрудник будет знать, что данные не потеряны, и вернётся к оформлению без лишних вопросов.",
+    ],
   },
   {
-    image: "/spisok.png",
-    caption: "Список претензий",
+    image: "/kabinetpv/problem-4-spisok.png",
     title: "Статусы в одном списке",
     text: "Черновики и отправленные претензии лежали вперемешку без какого-либо разграничения. Чтобы утвердить претензию из черновика, нужно было открывать каждую по отдельности — быстрого действия прямо из списка не было. При большом количестве претензий это превращалось в рутину и занимало лишнее время.",
+    hypotheses: [
+      "Если дать утвердить черновик прямо из списка, сотрудник не будет открывать каждую претензию по отдельности.",
+      "Если разделить список претензий на черновики и утверждённые, сотрудник сразу увидит, что требует действия, и не будет тратить время на поиск нужной записи.",
+    ],
   },
 ];
 
-const hypotheses = [
-  "Если разбить форму создания претензии на отдельные шаги — сотрудник будет фокусироваться на одной задаче за раз и реже допускать ошибки.",
-  "Если при закрытии незавершённой претензии показывать тост-уведомление об автосохранении — сотрудник будет знать, что данные не потеряны, и вернётся к оформлению без лишних вопросов.",
-  "Если разделить список претензий на черновики и утверждённые — сотрудник сразу увидит, что требует действия, и не будет тратить время на поиск нужной записи.",
+type CaseMedia =
+  | { kind: "image"; src: string; alt: string }
+  | { kind: "video"; src: string };
+
+const solutions: { title: string; text: string; media: CaseMedia }[] = [
+  {
+    title: "Заметная точка входа",
+    text: "Вынесла претензии отдельным пунктом в карточку заказа вместо выпадающего меню. Сотрудник видит его сразу при открытии заказа.",
+    media: {
+      kind: "image",
+      src: "/kabinetpv/solution-1-entry.png",
+      alt: "Кабинет ПВ — пункт «Претензии» в карточке заказа",
+    },
+  },
+  {
+    title: "Дробление на шаги",
+    text: "Разбила сценарий на шаги: сотрудник решает одну задачу за раз и не держит весь контекст в голове.",
+    media: { kind: "video", src: "/kabinetpv/solution-2-steps.mp4" },
+  },
+  {
+    title: "Автосохранение с подтверждением",
+    text: "При закрытии незавершённой претензии приложение автоматически сохраняет её в черновики и показывает тост-уведомление — сотрудник видит, что данные не потеряны и может вернуться позже.",
+    media: { kind: "video", src: "/kabinetpv/solution-3-autosave.mp4" },
+  },
+  {
+    title: "Быстрое утверждение из списка",
+    text: "Чтобы сотрудник мог обработать несколько претензий быстрее, добавила контекстное меню по нажатию на три точки прямо в карточке черновика. Теперь не нужно открывать каждую претензию по отдельности — утвердить или удалить можно сразу из списка.",
+    media: {
+      kind: "image",
+      src: "/kabinetpv/solution-4-menu.png",
+      alt: "Кабинет ПВ — быстрое утверждение черновика из списка",
+    },
+  },
+  {
+    title: "Разделение статусов",
+    text: "Разделила список на две вкладки: черновики и утверждённые — сотрудник сразу видит, что требует действия, и не просматривает всё подряд.",
+    media: {
+      kind: "image",
+      src: "/kabinetpv/solution-5-tabs.png",
+      alt: "Кабинет ПВ — вкладки «Черновики» и «Утверждённые»",
+    },
+  },
 ];
+
+const testFixes = [
+  {
+    title: "Размер каунтера",
+    text: "В ходе теста выяснилось, что респонденты не понимали, какое максимальное количество товара доступно — число было не на виду. Добавила отображение максимального количества прямо в каунтере — теперь сразу понятно, в каких пределах можно изменять значение. Каунтер разворачивается только у выбранного товара — список стал чище, целевая зона крупнее.",
+    image: "/kabinetpv/test-counter.png",
+    alt: "Кабинет ПВ — каунтер количества товара до и после теста",
+  },
+  {
+    title: "Счётчик черновиков",
+    text: "В ходе теста стало понятно, что респонденты не всегда замечали незавершённые претензии — вкладка «Черновики» не давала никакого сигнала. Добавила количество черновиков, чтобы сотрудник сразу видел, есть ли незавершённые претензии, и не забывал вернуться к ним.",
+    image: "/kabinetpv/test-drafts.png",
+    alt: "Кабинет ПВ — счётчик черновиков до и после теста",
+  },
+];
+
+const h2Class =
+  "font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]";
+const subTitleClass =
+  "text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]";
+const bodyClass = "text-[15px] leading-[1.65] text-[#6D6868] sm:text-[19px]";
+const mediaClass =
+  "block h-auto w-full max-w-full rounded-[16px] sm:rounded-[24px]";
+
+function CaseImage({ src, alt }: { src: string; alt: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={mediaClass}
+    />
+  );
+}
+
+function CaseMediaBlock({ media }: { media: CaseMedia }) {
+  if (media.kind === "video") {
+    return (
+      <div className="overflow-hidden rounded-[16px] sm:rounded-[24px]">
+        <ResponsiveVideo mobileSrc={media.src} desktopSrc={media.src} />
+      </div>
+    );
+  }
+  return <CaseImage src={media.src} alt={media.alt} />;
+}
 
 export function KabinetPvCaseStudy() {
   return (
@@ -157,7 +251,7 @@ export function KabinetPvCaseStudy() {
               Кабинет ПВ — приложение для сотрудников пунктов выдачи (ПВ) Faberlic.
               Оно помогает оформлять заказы и возвраты, подписывать документы в
               электронном виде и использовать сканер штрихкодов для
-              идентификации заказов
+              идентификации заказов.
             </p>
           </div>
 
@@ -235,334 +329,116 @@ export function KabinetPvCaseStudy() {
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Исследование
         </ScrollRevealH2>
 
-        <div className="mt-6 flex w-full flex-col gap-6 sm:mt-8">
-          <ScrollReveal className="w-full">
-            <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-              Из-за сжатых сроков провести полноценное исследование с
-              пользователями не удалось. Поэтому я провела экспертный анализ
-              сценария в десктопной версии и посмотрела на него глазами нового
-              сотрудника ПВ. Найденные проблемы легли в основу гипотез.
-            </p>
-          </ScrollReveal>
-        </div>
-
-        <div className="mt-10 flex w-full flex-col gap-16 sm:mt-12 sm:gap-20">
-          {oldVersionProblems.map((item) => (
-            <ScrollReveal key={item.image} className="w-full">
-              <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-                {item.title}
-              </p>
-              <p className="mt-2 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-3 sm:text-[19px]">
-                {item.text}
-              </p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                decoding="async"
-                className="mt-10 block h-auto w-full max-w-full rounded-[16px] sm:mt-12 sm:rounded-[24px]"
-              />
-              <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-                {item.caption}
-              </p>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <ScrollReveal className="mt-16 sm:mt-20">
-          <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-            Далее, разобравшись с проблемами и их следствиями, я вывела такие{" "}
-            <span className="font-bold">гипотезы:</span>
+        <ScrollReveal className="mt-6 w-full sm:mt-8">
+          <p className={bodyClass}>
+            Из-за сжатых сроков провести полноценное исследование с
+            пользователями не удалось. Поэтому я провела экспертный анализ
+            сценария в десктопной версии и посмотрела на него глазами нового
+            сотрудника ПВ. Найденные проблемы легли в основу гипотез.
           </p>
         </ScrollReveal>
 
-        <div className="mt-10 flex w-full flex-col gap-8 sm:mt-12 sm:gap-10">
-          {hypotheses.map((text) => (
-            <ScrollReveal
-              key={text}
-              className="flex w-full items-start gap-4 sm:gap-5"
-            >
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF9E0] sm:h-14 sm:w-14">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/lump.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-3.5 w-3.5 object-contain sm:h-7 sm:w-7"
-                />
-              </div>
-              <p className="min-w-0 flex-1 text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-                {text}
-              </p>
-            </ScrollReveal>
-          ))}
+        <div className="mt-10 flex w-full flex-col gap-16 sm:mt-12 sm:gap-20">
+          {(() => {
+            let hypothesisNumber = 0;
+            return researchProblems.map((item) => (
+              <ScrollReveal key={item.image} className="w-full">
+                <p className={subTitleClass}>{item.title}</p>
+                <p className={`mt-2 sm:mt-3 ${bodyClass}`}>{item.text}</p>
+                <div className={textToImageGap}>
+                  <CaseImage src={item.image} alt={item.title} />
+                </div>
+                <div className="mt-10 flex flex-col gap-6 sm:mt-12">
+                  {item.hypotheses.map((hypothesis) => {
+                    hypothesisNumber += 1;
+                    return (
+                      <p key={hypothesis} className={bodyClass}>
+                        <span className="font-bold text-[#0F0F0F]">
+                          Гипотеза {hypothesisNumber}.{" "}
+                        </span>
+                        {hypothesis}
+                      </p>
+                    );
+                  })}
+                </div>
+              </ScrollReveal>
+            ));
+          })()}
         </div>
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Решение
         </ScrollRevealH2>
 
-        <ScrollReveal className="mt-6 sm:mt-8">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Дробление на шаги
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Принцип прогрессивного раскрытия — показывать только нужное в
-            данный момент. Разбила сценарий на шаги: сотрудник решает одну
-            задачу за раз и не держит весь контекст в голове
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          <div className="overflow-hidden rounded-[16px] sm:rounded-[24px]">
-            <ResponsiveVideo
-              mobileSrc="/kabinet_pv_video.mp4?v=5"
-              desktopSrc="/kabinet_pv_video_desktop.mp4?v=5"
-            />
+        {solutions.map((item, index) => (
+          <div key={item.title}>
+            <ScrollReveal className={index === 0 ? "mt-6 sm:mt-8" : "mt-12 sm:mt-16"}>
+              <p className={subTitleClass}>{item.title}</p>
+              <p className={`mt-4 sm:mt-6 ${bodyClass}`}>{item.text}</p>
+            </ScrollReveal>
+            <ScrollReveal className={textToImageGap}>
+              <CaseMediaBlock media={item.media} />
+            </ScrollReveal>
           </div>
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Оформление претензии
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Автосохранение с подтверждением
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Принцип сохранения контекста. При закрытии незавершённой претензии
-            приложение автоматически сохраняет её в черновики и показывает
-            тост-уведомление — сотрудник видит, что данные не потеряны, и может
-            вернуться позже
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          <div className="overflow-hidden rounded-[16px] sm:rounded-[24px]">
-            <ResponsiveVideo
-              mobileSrc="/kabinet_pv_drafts.mp4?v=2"
-              desktopSrc="/kabinet_pv_drafts_desktop.mp4?v=2"
-            />
-          </div>
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Сохранение в черновики
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Разделение статусов
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Принцип борьбы с визуальным шумом. Разделила список на две
-            вкладки: черновики и утверждённые — сотрудник сразу видит, что
-            требует действия, и не просматривает всё подряд
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/chernoviki%20mobilka.png"
-            alt="Кабинет ПВ — вкладка черновиков в списке претензий"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/chernoviki.png"
-            alt="Кабинет ПВ — вкладка черновиков в списке претензий"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Вкладки «Черновики» и «Утверждённые»
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Быстрое утверждение из списка
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Чтобы сотрудник мог обработать несколько претензий быстрее —
-            добавила контекстное меню по нажатию на три точки прямо в
-            карточке черновика. Теперь не нужно открывать каждую претензию по
-            отдельности — утвердить или удалить можно сразу из списка
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/utverditchernovik%20mobilka.png"
-            alt="Кабинет ПВ — быстрое утверждение черновика из списка"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/utverditchernovik.png"
-            alt="Кабинет ПВ — быстрое утверждение черновика из списка"
-            width={1780}
-            height={1216}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Быстрое утверждение
-          </p>
-        </ScrollReveal>
+        ))}
 
         <ScrollReveal className="mt-16 sm:mt-20">
-          <ScrollRevealH2
-            className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-            style={sexsmithStyle}
-          >
+          <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
             Юзабилити-тест
           </ScrollRevealH2>
-          <p className="mt-4 text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868] sm:mt-6">
-            Провела модерируемое юзабилити-тестирование с 7 респондентами
-            после первой итерации — чтобы проверить, подтвердились ли гипотезы,
-            и выявить точки, где возникают трудности. Модерируемый формат
-            позволяет наблюдать за поведением в реальном времени и задавать
-            уточняющие вопросы. Задание: утвердить претензию с двумя
-            одинаковыми товарами и удалить её — типичный рабочий сценарий.
-            Тест помог подсветить точки для улучшения. По результатам внесла
+          <p className={`mt-4 sm:mt-6 ${bodyClass}`}>
+            Провела модерируемое юзабилити-тестирование на Figma-прототипе с 7
+            респондентами, сотрудниками ПВ, которых подобрал отдел
+            UX-исследований, после первой итерации, чтобы проверить,
+            подтвердились ли гипотезы, и выявить точки, где возникают
+            трудности. Модерируемый формат позволяет наблюдать за поведением в
+            реальном времени и задавать уточняющие вопросы. Задание: утвердить
+            претензию с двумя одинаковыми товарами и удалить её — типичный
+            рабочий сценарий. Все 7 респондентов справились с заданием. Тест
+            помог подсветить точки для улучшения. По результатам внесла
             изменения:
           </p>
         </ScrollReveal>
 
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Лимит количества товара
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            В ходе теста выяснилось, что респонденты не понимали, какое
-            максимальное количество товара доступно — число было не на виду.
-            Добавила отображение максимального количества прямо в каунтере —
-            теперь сразу понятно, в каких пределах можно изменять значение.
-            Каунтер разворачивается только у выбранного товара — список стал
-            чище, целевая зона крупнее
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/do%20posle%20caunter%20mobilka.png"
-            alt="Кабинет ПВ — каунтер количества товара до и после теста"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/do%20posle%20caunter.png"
-            alt="Кабинет ПВ — каунтер количества товара до и после теста"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Каунтер количества: до и после теста
-          </p>
-        </ScrollReveal>
+        {testFixes.map((item) => (
+          <div key={item.title}>
+            <ScrollReveal className="mt-12 sm:mt-16">
+              <p className={subTitleClass}>{item.title}</p>
+              <p className={`mt-4 sm:mt-6 ${bodyClass}`}>{item.text}</p>
+            </ScrollReveal>
+            <ScrollReveal className={textToImageGap}>
+              <CaseImage src={item.image} alt={item.alt} />
+            </ScrollReveal>
+          </div>
+        ))}
 
         <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Счётчик черновиков
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            В ходе теста стало понятно, что респонденты не всегда замечали
-            незавершённые претензии — вкладка «Черновики» не давала никакого
-            сигнала. Добавила количество черновиков, чтобы сотрудник сразу
-            видел, есть ли незавершённые претензии, и не забывал вернуться к
-            ним
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/do%20posle%20chernoviki%20mobilka.png"
-            alt="Кабинет ПВ — счётчик черновиков на вкладке до и после теста"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/do%20posle%20chernoviki.png"
-            alt="Кабинет ПВ — счётчик черновиков на вкладке до и после теста"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
-            Счётчик черновиков: до и после теста
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-            После отрисовки дизайна передала финальные макеты в разработку
+          <p className={bodyClass}>
+            После отрисовки дизайна передала финальные макеты в разработку.
           </p>
         </ScrollReveal>
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Результаты
         </ScrollRevealH2>
 
-        <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8">
-          <ScrollReveal className="w-full">
-            <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-              Перенос сценария в мобильное приложение позволил сотрудникам
-              оформлять претензии с телефона, не переключаясь на десктоп.
-              Юзабилити-тест с 7 респондентами подсветил две проблемы: не был
-              виден лимит количества товара и терялись черновики. Обе исправила
-              до передачи макетов в разработку
-            </p>
-          </ScrollReveal>
-        </div>
-
+        <ScrollReveal className="mt-6 w-full sm:mt-8">
+          <p className={bodyClass}>
+            Перенос сценария в мобильное приложение позволил сотрудникам
+            оформлять претензии с телефона, не переключаясь на десктоп.
+            Сценарий стал короче и понятнее: меньше шагов до утверждения,
+            черновики не теряются. Сейчас мы на этапе отслеживания результатов
+            и ожидаем снижения обращений в поддержку по претензиям.
+          </p>
+        </ScrollReveal>
       </section>
 
       <ScrollReveal
