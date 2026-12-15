@@ -56,13 +56,22 @@ function CaseNav() {
   return (
     <div className="flex w-full gap-3">
       <Link
-        href="/projects/kinpet"
+        href="/projects/faberlic"
         className={caseNavPillClass}
         onPointerDown={handlePointerDown}
         onMouseEnter={handleMouseEnter}
       >
         {arrowIcon("left")}
-        Назад
+        Предыдущий кейс
+      </Link>
+      <Link
+        href="/projects/kinpet"
+        className={caseNavPillClass}
+        onPointerDown={handlePointerDown}
+        onMouseEnter={handleMouseEnter}
+      >
+        Следующий кейс
+        {arrowIcon("right")}
       </Link>
     </div>
   );
@@ -86,7 +95,7 @@ const contextBlocks = [
   },
   {
     label: "Целевая аудитория",
-    text: "Сотрудники ПВЗ, консультанты Faberlic.",
+    text: "Сотрудники ПВ, консультанты Faberlic.",
   },
   {
     label: "Что делала",
@@ -103,7 +112,7 @@ const oldVersionProblems = [
     image: "/pretenzia.png",
     caption: "Карточка заказа",
     title: "Точка входа не очевидна",
-    text: "Точка входа в создание претензии была спрятана в выпадающем меню внутри карточки заказа. Сотрудник, который видит этот интерфейс впервые, просто не знает куда нажать — и либо тратит время на поиск, либо обращается за помощью к коллегам.",
+    text: "Точка входа в создание претензии была спрятана в выпадающем меню внутри карточки заказа. Сотрудник, который видит этот интерфейс впервые, просто не знает, куда нажать — и либо тратит время на поиск, либо обращается за помощью к коллегам.",
   },
   {
     image: "/forma.png",
@@ -115,7 +124,7 @@ const oldVersionProblems = [
     image: "/sohranit.png",
     caption: "Заполненная форма",
     title: "Длинный путь до утверждения претензии",
-    text: "После заполнения формы претензия автоматически сохранялась в черновики. Чтобы утвердить её, нужно было снова открыть претензию, и только внутри нажать кнопку утверждения. Лишний шаг который замедлял работу особенно при большом количестве претензий.",
+    text: "После заполнения формы претензия автоматически сохранялась в черновики. Чтобы утвердить её, нужно было снова открыть претензию, и только внутри нажать кнопку утверждения. Лишний шаг, который замедлял работу, особенно при большом количестве претензий.",
   },
   {
     image: "/spisok.png",
@@ -127,8 +136,8 @@ const oldVersionProblems = [
 
 const hypotheses = [
   "Если разбить форму создания претензии на отдельные шаги — сотрудник будет фокусироваться на одной задаче за раз и реже допускать ошибки.",
-  "Если при закрытии незавершённой претензии показывать тост-уведомление об автосохранении — сотрудник будет знать что данные не потеряны и вернётся к оформлению без лишних вопросов.",
-  "Если разделить список претензий на черновики и утверждённые — сотрудник сразу увидит что требует действия и не будет тратить время на поиск нужной записи.",
+  "Если при закрытии незавершённой претензии показывать тост-уведомление об автосохранении — сотрудник будет знать, что данные не потеряны, и вернётся к оформлению без лишних вопросов.",
+  "Если разделить список претензий на черновики и утверждённые — сотрудник сразу увидит, что требует действия, и не будет тратить время на поиск нужной записи.",
 ];
 
 export function KabinetPvCaseStudy() {
@@ -154,7 +163,7 @@ export function KabinetPvCaseStudy() {
             </h1>
 
             <p className="mt-6 max-w-[640px] text-[15px] leading-[1.65] text-[#6D6868]">
-              Кабинет ПВ — приложение для сотрудников пунктов выдачи Faberlic.
+              Кабинет ПВ — приложение для сотрудников пунктов выдачи (ПВ) Faberlic.
               Оно помогает оформлять заказы и возвраты, подписывать документы в
               электронном виде и использовать сканер штрихкодов для
               идентификации заказов
@@ -245,7 +254,7 @@ export function KabinetPvCaseStudy() {
           <ScrollReveal className="w-full">
             <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
               Прямые интервью не проводились — в качестве источника данных
-              использовалась обратная связь от сотрудников ПВЗ, предоставленная
+              использовалась обратная связь от сотрудников ПВ, предоставленная
               командой поддержки. Сотрудники просили перенести недостающий
               функционал из веб-версии в приложение — им удобнее работать с
               телефона и переключаться между вебом и мобильным приложением не
@@ -256,7 +265,7 @@ export function KabinetPvCaseStudy() {
           <ScrollReveal className="w-full">
             <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
               Дополнительно проанализировала текущий функционал сайта в
-              мобильном адаптиве и выявила ряд неудобных моментов которые
+              мобильном адаптиве и выявила ряд неудобных моментов, которые
               легли в основу решений
             </p>
           </ScrollReveal>
@@ -279,7 +288,7 @@ export function KabinetPvCaseStudy() {
                 decoding="async"
                 className="mt-10 block h-auto w-full max-w-full rounded-[16px] sm:mt-12 sm:rounded-[24px]"
               />
-              <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
+              <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
                 {item.caption}
               </p>
             </ScrollReveal>
@@ -343,7 +352,7 @@ export function KabinetPvCaseStudy() {
               desktopSrc="/kabinet_pv_video_desktop.mp4?v=5"
             />
           </div>
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
             Оформление претензии
           </p>
         </ScrollReveal>
@@ -355,7 +364,7 @@ export function KabinetPvCaseStudy() {
           <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
             Принцип сохранения контекста. При закрытии незавершённой претензии
             приложение автоматически сохраняет её в черновики и показывает
-            тост-уведомление — сотрудник видит что данные не потеряны и может
+            тост-уведомление — сотрудник видит, что данные не потеряны, и может
             вернуться позже
           </p>
         </ScrollReveal>
@@ -367,7 +376,7 @@ export function KabinetPvCaseStudy() {
               desktopSrc="/kabinet_pv_drafts_desktop.mp4?v=2"
             />
           </div>
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
             Сохранение в черновики
           </p>
         </ScrollReveal>
@@ -378,8 +387,8 @@ export function KabinetPvCaseStudy() {
           </p>
           <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
             Принцип борьбы с визуальным шумом. Разделила список на две
-            вкладки: черновики и утверждённые — сотрудник сразу видит что
-            требует действия и не просматривает всё подряд
+            вкладки: черновики и утверждённые — сотрудник сразу видит, что
+            требует действия, и не просматривает всё подряд
           </p>
         </ScrollReveal>
 
@@ -404,8 +413,8 @@ export function KabinetPvCaseStudy() {
             decoding="async"
             className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
           />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Черновики
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
+            Вкладки «Черновики» и «Утверждённые»
           </p>
         </ScrollReveal>
 
@@ -442,7 +451,7 @@ export function KabinetPvCaseStudy() {
             decoding="async"
             className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
           />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
             Быстрое утверждение
           </p>
         </ScrollReveal>
@@ -456,8 +465,8 @@ export function KabinetPvCaseStudy() {
           </ScrollRevealH2>
           <p className="mt-4 text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868] sm:mt-6">
             Провела модерируемое юзабилити-тестирование с 7 респондентами
-            после первой итерации — чтобы проверить подтвердились ли гипотезы
-            и выявить точки где возникают трудности. Модерируемый формат
+            после первой итерации — чтобы проверить, подтвердились ли гипотезы,
+            и выявить точки, где возникают трудности. Модерируемый формат
             позволяет наблюдать за поведением в реальном времени и задавать
             уточняющие вопросы. Задание: утвердить претензию с двумя
             одинаковыми товарами и удалить её — типичный рабочий сценарий.
@@ -468,13 +477,13 @@ export function KabinetPvCaseStudy() {
 
         <ScrollReveal className="mt-12 sm:mt-16">
           <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Размер каунтера
+            Лимит количества товара
           </p>
           <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            В ходе теста выяснилось что респонденты не понимали какое
-            максимальное количество товара доступно — число была не на виду.
+            В ходе теста выяснилось, что респонденты не понимали, какое
+            максимальное количество товара доступно — число было не на виду.
             Добавила отображение максимального количества прямо в каунтере —
-            теперь сразу понятно в каких пределах можно изменять значение.
+            теперь сразу понятно, в каких пределах можно изменять значение.
             Каунтер разворачивается только у выбранного товара — список стал
             чище, целевая зона крупнее
           </p>
@@ -484,7 +493,7 @@ export function KabinetPvCaseStudy() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/do%20posle%20caunter%20mobilka.png"
-            alt="Кабинет ПВ — счётчик количества товара до и после"
+            alt="Кабинет ПВ — каунтер количества товара до и после теста"
             width={1080}
             height={1080}
             loading="lazy"
@@ -494,15 +503,15 @@ export function KabinetPvCaseStudy() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/do%20posle%20caunter.png"
-            alt="Кабинет ПВ — счётчик количества товара до и после"
+            alt="Кабинет ПВ — каунтер количества товара до и после теста"
             width={1780}
             height={1070}
             loading="lazy"
             decoding="async"
             className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
           />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Выбор количества товаров
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
+            Каунтер количества: до и после теста
           </p>
         </ScrollReveal>
 
@@ -511,10 +520,10 @@ export function KabinetPvCaseStudy() {
             Счётчик черновиков
           </p>
           <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            В ходе теста стало понятно что респонденты не всегда замечали
+            В ходе теста стало понятно, что респонденты не всегда замечали
             незавершённые претензии — вкладка «Черновики» не давала никакого
-            сигнала. Добавила количество черновиков чтобы сотрудник сразу
-            видел есть ли незавершённые претензии и не забывал вернуться к
+            сигнала. Добавила количество черновиков, чтобы сотрудник сразу
+            видел, есть ли незавершённые претензии, и не забывал вернуться к
             ним
           </p>
         </ScrollReveal>
@@ -523,7 +532,7 @@ export function KabinetPvCaseStudy() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/do%20posle%20chernoviki%20mobilka.png"
-            alt="Кабинет ПВ — бейдж со счётчиком черновиков до и после"
+            alt="Кабинет ПВ — счётчик черновиков на вкладке до и после теста"
             width={1080}
             height={1080}
             loading="lazy"
@@ -533,15 +542,15 @@ export function KabinetPvCaseStudy() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/do%20posle%20chernoviki.png"
-            alt="Кабинет ПВ — бейдж со счётчиком черновиков до и после"
+            alt="Кабинет ПВ — счётчик черновиков на вкладке до и после теста"
             width={1780}
             height={1070}
             loading="lazy"
             decoding="async"
             className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
           />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Количество черновиков
+          <p className="mt-3 text-center text-[15px] leading-snug text-[#8A8585] sm:mt-6">
+            Счётчик черновиков: до и после теста
           </p>
         </ScrollReveal>
 
