@@ -56,22 +56,13 @@ function CaseNav() {
   return (
     <div className="flex w-full gap-3">
       <Link
-        href="/projects/faberlic"
-        className={caseNavPillClass}
-        onPointerDown={handlePointerDown}
-        onMouseEnter={handleMouseEnter}
-      >
-        {arrowIcon("left")}
-        Предыдущий кейс
-      </Link>
-      <Link
         href="/projects/kinpet"
         className={caseNavPillClass}
         onPointerDown={handlePointerDown}
         onMouseEnter={handleMouseEnter}
       >
-        Следующий кейс
-        {arrowIcon("right")}
+        {arrowIcon("left")}
+        Назад
       </Link>
     </div>
   );
