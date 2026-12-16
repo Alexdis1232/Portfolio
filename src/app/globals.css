@@ -70,7 +70,7 @@ body {
     height: 100dvh;
     overflow-y: auto;
     scrollbar-width: none;
-    padding: 56px 0 96px;
+    padding: 40px 0 88px;
   }
 
   .home-left::-webkit-scrollbar {

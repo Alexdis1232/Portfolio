@@ -23,37 +23,19 @@ export function Hero() {
           </div>
         </LoadFadeIn>
 
+        <LoadFadeIn className="mt-[50px] w-full sm:mt-[62px] lg:mt-6">
+          <p className="mb-[10px] text-left text-sm text-[#A8A8A8] sm:text-center lg:text-left">
+            Антонюк Александра
+          </p>
+        </LoadFadeIn>
+
         <LoadFadeInH1
-          className="hero-title mt-[50px] w-full text-left text-[clamp(28px,10vw,54px)] font-normal leading-[1.1] text-[#0F0F0F] sm:mt-[62px] sm:text-center sm:text-[54px] lg:mt-8 lg:text-left lg:text-[32px] lg:[text-wrap:pretty] xl:text-[34px]"
+          className="hero-title w-full text-left text-[clamp(28px,8vw,54px)] font-normal leading-[1.1] text-[#0F0F0F] [text-wrap:pretty] sm:text-center sm:text-[44px] lg:text-left lg:text-[clamp(24px,3.5vh,32px)]"
           style={{ fontFamily: "'Sexsmith', serif", letterSpacing: "0.01em" }}
         >
-          <span className="sm:hidden">
-            Я Саша — Продуктовый
-            <br />
-            дизайнер с 3 годами
-            <br />
-            опыта в B2C и B2B
-            <br />
-            продуктах в сферах
-            <br />
-            e-Commerce и Pettech, с фокусом
-            <br />
-            на AI-инструменты.
-          </span>
-          <span className="hidden sm:inline lg:hidden">
-            Я Саша — Продуктовый дизайнер
-            <br />
-            с 3 годами опыта в B2C и B2B
-            <br />
-            продуктах в сферах e-Commerce и Pettech,
-            <br />
-            с фокусом на AI-инструменты.
-          </span>
-          <span className="hidden lg:inline">
-            Я Саша — Продуктовый дизайнер с 3 годами опыта в B2C и B2B продуктах в сферах{" "}
-            <span className="whitespace-nowrap">e-Commerce</span> и Pettech, с фокусом на{" "}
-            <span className="whitespace-nowrap">AI-инструменты.</span>
-          </span>
+          Продуктовый дизайнер с 3 годами опыта в B2C и B2B продуктах в сферах{" "}
+          <span className="whitespace-nowrap">e-Commerce</span> и Pettech. Работаю в крупной{" "}
+          <span className="whitespace-nowrap">MLM-компании</span> над приложением Faberlic, ранее — в студии AGIMA с брендом Mars.
         </LoadFadeInH1>
       </div>
     </section>
