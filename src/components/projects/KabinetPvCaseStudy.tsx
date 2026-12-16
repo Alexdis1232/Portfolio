@@ -383,6 +383,9 @@ export function KabinetPvCaseStudy() {
         {solutions.map((item, index) => (
           <div key={item.title}>
             <ScrollReveal className={index === 0 ? "mt-6 sm:mt-8" : "mt-12 sm:mt-16"}>
+              <p className="mb-1.5 text-[12px] uppercase tracking-[0.08em] text-[#A3A3A3] sm:mb-2 sm:text-[13px]">
+                Гипотеза {index + 1}
+              </p>
               <p className={subTitleClass}>{item.title}</p>
               <p className={`mt-4 sm:mt-6 ${bodyClass}`}>{item.text}</p>
             </ScrollReveal>
