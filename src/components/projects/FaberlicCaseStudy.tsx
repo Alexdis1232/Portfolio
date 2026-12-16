@@ -425,7 +425,7 @@ export function FaberlicCaseStudy() {
 
       <section className="mt-16 sm:mt-20">
         <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
-          Результат и метрики успеха
+          Результат
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-6 sm:mt-8">
