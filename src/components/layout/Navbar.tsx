@@ -43,7 +43,7 @@ export function Navbar() {
   const homeLink = { href: isProjectPage ? "/" : "/#projects", label: isProjectPage ? "главная" : "кейсы" };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 sm:bottom-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
       <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1 p-1">
         <TabLink href={homeLink.href} label={homeLink.label} className={navButtonClass} onPress={playClick} />
         <TabLink href="/#contact" label="контакты" className={navButtonClass} onPress={playClick} />
