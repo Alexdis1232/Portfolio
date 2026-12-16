@@ -8,7 +8,7 @@ import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 const buttonBase =
   "press-bounce flex h-12 items-center justify-center rounded-full text-[15px] transition-colors duration-200 ease-in-out sm:h-16 sm:text-[18px]";
 
-const navButtonClass = `${buttonBase} nav-hover shrink-0 px-4 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
+const navButtonClass = `${buttonBase} nav-hover shrink-0 px-3.5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
 const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-11`;
 
 const EMAIL = "antonyuk10@gmail.com";
@@ -63,7 +63,7 @@ export function Navbar() {
     <>
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
         {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
-        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-9 sm:p-3">
+        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
           {isProjectPage ? (
             <Link
               href="/"
@@ -73,7 +73,7 @@ export function Navbar() {
               главная
             </Link>
           ) : null}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-0.5">
             {contactLinks.map((item) => (
               <a
                 key={item.label}
