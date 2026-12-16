@@ -17,7 +17,7 @@ function setCursorViewHover(active: boolean, variant?: "disabled") {
   window.dispatchEvent(new CustomEvent(CURSOR_VIEW_HOVER_EVENT, { detail }));
 }
 
-const IN_PROGRESS_SLUGS = new Set(["faberlic"]);
+const IN_PROGRESS_SLUGS = new Set<string>();
 
 function isCoarsePointerDevice() {
   return typeof window !== "undefined" && window.matchMedia("(hover: none), (pointer: coarse)").matches;
