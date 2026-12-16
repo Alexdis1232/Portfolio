@@ -55,8 +55,8 @@ body {
   .home-split {
     display: flex;
     align-items: flex-start;
-    gap: 56px;
-    max-width: calc(440px + 56px + 890px + 80px);
+    gap: 120px;
+    max-width: calc(440px + 120px + 890px + 80px);
     padding: 0 40px;
   }
 
@@ -80,7 +80,7 @@ body {
   .home-right {
     flex: none;
     width: 890px;
-    zoom: var(--right-zoom, 0.62);
+    zoom: var(--right-zoom, 0.54);
     /* отступ под таббар; внутри колонки, чтобы левая часть держалась до самого низа */
     padding-bottom: 140px;
   }
@@ -88,11 +88,17 @@ body {
 
 @media (min-width: 1280px) {
   .home-right {
-    zoom: var(--right-zoom, 0.9);
+    zoom: var(--right-zoom, 0.83);
   }
 }
 
 @media (min-width: 1366px) {
+  .home-right {
+    zoom: var(--right-zoom, 0.93);
+  }
+}
+
+@media (min-width: 1536px) {
   .home-right {
     zoom: var(--right-zoom, 1);
   }
