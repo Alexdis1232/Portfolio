@@ -200,6 +200,13 @@ h1.hero-title {
   }
 }
 
+/* десктоп: аватар 96px в левой колонке */
+@media (min-width: 1024px) {
+  .hero-video-frame {
+    clip-path: inset(0 round 20px);
+  }
+}
+
 .hero-video-inner {
   transform: translateY(-8px) scale(0.6);
   transform-origin: top left;
