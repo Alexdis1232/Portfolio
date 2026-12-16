@@ -42,12 +42,12 @@ body {
 .home-split {
   max-width: 890px;
   margin: 0 auto;
-  padding: 0 16px 120px;
+  padding: 0 16px 10px;
 }
 
 @media (min-width: 640px) {
   .home-split {
-    padding: 0 24px 140px;
+    padding: 0 24px 10px;
   }
 }
 

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/react";
 import { AudioUnlock } from "@/components/AudioUnlock";
 import { CustomCursor } from "@/components/CustomCursor";
+import { TopNavbar } from "@/components/layout/TopNavbar";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageFrame } from "@/components/layout/PageFrame";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({
         <AudioUnlock />
         <CustomCursor />
         <PageFrame>{children}</PageFrame>
+        <TopNavbar />
         <Navbar />
         <GradualBlur
           target="page"

@@ -61,7 +61,7 @@ export function Navbar() {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] hidden justify-center px-4 sm:bottom-6 lg:flex">
         {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
         <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
           {isProjectPage ? (
