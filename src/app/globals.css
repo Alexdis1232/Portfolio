@@ -30,6 +30,80 @@ body {
   overflow-x: hidden;
 }
 
+/* clip не делает body контейнером прокрутки, иначе sticky-колонка на главной не держится */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Главная: слева фиксированная колонка обо мне, справа скроллятся работы */
+.home-split {
+  max-width: 890px;
+  margin: 0 auto;
+  padding: 0 16px 10px;
+}
+
+@media (min-width: 640px) {
+  .home-split {
+    padding: 0 24px 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 120px;
+    max-width: calc(440px + 120px + 890px + 80px);
+    padding: 0 40px;
+  }
+
+  .home-left {
+    position: sticky;
+    top: 0;
+    flex: 1 1 0;
+    min-width: 340px;
+    max-width: 440px;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 40px 0 88px;
+  }
+
+  .home-left::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-right {
+    flex: none;
+    width: 890px;
+    zoom: var(--right-zoom, 0.54);
+    /* отступ под таббар; внутри колонки, чтобы левая часть держалась до самого низа */
+    padding-bottom: 140px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .home-right {
+    zoom: var(--right-zoom, 0.83);
+  }
+}
+
+@media (min-width: 1366px) {
+  .home-right {
+    zoom: var(--right-zoom, 0.93);
+  }
+}
+
+@media (min-width: 1536px) {
+  .home-right {
+    zoom: var(--right-zoom, 1);
+  }
+}
+
 body {
   color: #000000;
 }
@@ -126,6 +200,13 @@ h1.hero-title {
   }
 }
 
+/* десктоп: аватар 96px в левой колонке */
+@media (min-width: 1024px) {
+  .hero-video-frame {
+    clip-path: inset(0 round 30px);
+  }
+}
+
 .hero-video-inner {
   transform: translateY(-8px) scale(0.6);
   transform-origin: top left;
@@ -134,6 +215,10 @@ h1.hero-title {
 .hero-video {
   transform: translateZ(0);
   backface-visibility: hidden;
+}
+
+.tabbar-shadow {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-glass {

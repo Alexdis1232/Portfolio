@@ -2,83 +2,117 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CONTAINER_MAX_WIDTH } from "@/config/layout";
+import { useRef, useState } from "react";
 import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 
 const buttonBase =
-  "press-bounce flex items-center justify-center rounded-full transition-colors duration-200 ease-in-out";
+  "press-bounce flex h-12 items-center justify-center rounded-full text-[15px] transition-colors duration-200 ease-in-out sm:h-16 sm:text-[18px]";
 
-const navButtonClass = `${buttonBase} nav-hover h-12 px-6 text-[13px] bg-gray-pill text-black active:bg-[#E8E8E8] sm:h-auto sm:px-8 sm:py-6 sm:text-[18px]`;
-const cvButtonClass = `${buttonBase} cv-hover h-12 px-6 text-[13px] text-white bg-black active:bg-[#292929] sm:h-auto sm:px-[42px] sm:py-[24px] sm:text-[18px]`;
+const navButtonClass = `${buttonBase} nav-hover shrink-0 px-3.5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
+const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-11`;
 
-function NavLink({
-  href,
-  label,
-  onPress,
-}: {
-  href: string;
-  label: string;
-  onPress: () => void;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`${navButtonClass} shrink-0`}
-      onPointerDown={(event) => {
-        if (event.button !== 0) return;
-        onPress();
-      }}
-    >
-      {label}
-    </Link>
-  );
+const EMAIL = "antonyuk10@gmail.com";
+
+const contactLinks = [
+  { label: "tg", href: "https://t.me/podrazhayu" },
+  { label: "email", href: `mailto:${EMAIL}` },
+  {
+    label: "link",
+    href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214",
+  },
+];
+
+async function copyToClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch {}
+    document.body.removeChild(ta);
+  }
 }
 
+/** Нижний таббар: контакты и CV (раньше были верхний навбар и подвал «Связаться со мной») */
 export function Navbar() {
   const playClick = useButtonClickSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
-  const homeLink = { href: isProjectPage ? "/" : "/#projects", label: isProjectPage ? "главная" : "кейсы" };
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const onPointerDown = (event: React.PointerEvent) => {
+    if (event.button !== 0) return;
+    playClick();
+  };
+
+  const copyEmail = async () => {
+    await copyToClipboard(EMAIL);
+    setCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
-    <header
-      className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-6"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-      }}
-    >
-      <div
-        className="mx-auto w-full"
-        style={{ maxWidth: CONTAINER_MAX_WIDTH }}
-      >
-        <nav className="navbar-glass flex h-[72px] w-full items-center justify-between gap-2 px-3 sm:h-auto sm:gap-4 sm:p-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2">
-            <div className="flex items-center gap-0 sm:hidden">
-              <NavLink href={homeLink.href} label={homeLink.label} onPress={playClick} />
-              <NavLink href="/#contact" label="контакты" onPress={playClick} />
-            </div>
-            <div className="hidden items-center gap-2 sm:flex">
-              <NavLink href={homeLink.href} label={homeLink.label} onPress={playClick} />
-              <NavLink href="/#contact" label="контакты" onPress={playClick} />
-            </div>
+    <>
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] hidden justify-center px-4 sm:bottom-6 lg:flex">
+        {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
+        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
+          {isProjectPage ? (
+            <Link
+              href="/"
+              className={navButtonClass}
+              onPointerDown={onPointerDown}
+            >
+              главная
+            </Link>
+          ) : null}
+          <div className="flex items-center gap-0.5">
+            {contactLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.label === "email" ? undefined : "_blank"}
+                rel={item.label === "email" ? undefined : "noopener noreferrer"}
+                className={navButtonClass}
+                onPointerDown={onPointerDown}
+                onClick={(event) => {
+                  if (item.label === "email") {
+                    event.preventDefault();
+                    void copyEmail();
+                  }
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
-
           <Link
             href="/cv"
-            className={`${cvButtonClass} shrink-0`}
-            onPointerDown={(event) => {
-              if (event.button !== 0) return;
-              playClick();
-            }}
+            className={cvButtonClass}
+            onPointerDown={onPointerDown}
           >
             CV
           </Link>
         </nav>
       </div>
-    </header>
+
+      <div
+        aria-live="polite"
+        className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
+          copied ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
+          Почта скопирована
+        </div>
+      </div>
+    </>
   );
 }
