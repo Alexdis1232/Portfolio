@@ -8,15 +8,18 @@ import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 const buttonBase =
   "press-bounce flex h-12 items-center justify-center rounded-full text-[15px] transition-colors duration-200 ease-in-out sm:h-16 sm:text-[18px]";
 
-const navButtonClass = `${buttonBase} nav-hover shrink-0 px-5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
-const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-6 text-white bg-black active:bg-[#292929] sm:px-11`;
+const navButtonClass = `${buttonBase} nav-hover shrink-0 px-4 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
+const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-11`;
 
 const EMAIL = "antonyuk10@gmail.com";
 
 const contactLinks = [
   { label: "tg", href: "https://t.me/podrazhayu" },
   { label: "email", href: `mailto:${EMAIL}` },
-  { label: "link", href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214" },
+  {
+    label: "link",
+    href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214",
+  },
 ];
 
 async function copyToClipboard(text: string) {
@@ -59,31 +62,42 @@ export function Navbar() {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
-        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1.5 p-2 sm:gap-2 sm:p-3">
+        {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
+        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-9 sm:p-3">
           {isProjectPage ? (
-            <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
+            <Link
+              href="/"
+              className={navButtonClass}
+              onPointerDown={onPointerDown}
+            >
               главная
             </Link>
           ) : null}
-          {contactLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.label === "email" ? undefined : "_blank"}
-              rel={item.label === "email" ? undefined : "noopener noreferrer"}
-              className={navButtonClass}
-              onPointerDown={onPointerDown}
-              onClick={(event) => {
-                if (item.label === "email") {
-                  event.preventDefault();
-                  void copyEmail();
-                }
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-          <Link href="/cv" className={cvButtonClass} onPointerDown={onPointerDown}>
+          <div className="flex items-center gap-1 sm:gap-2">
+            {contactLinks.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.label === "email" ? undefined : "_blank"}
+                rel={item.label === "email" ? undefined : "noopener noreferrer"}
+                className={navButtonClass}
+                onPointerDown={onPointerDown}
+                onClick={(event) => {
+                  if (item.label === "email") {
+                    event.preventDefault();
+                    void copyEmail();
+                  }
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+          <Link
+            href="/cv"
+            className={cvButtonClass}
+            onPointerDown={onPointerDown}
+          >
             CV
           </Link>
         </nav>
