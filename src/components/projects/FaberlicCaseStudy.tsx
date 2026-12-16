@@ -370,14 +370,6 @@ export function FaberlicCaseStudy() {
         </ScrollReveal>
 
         <ScrollReveal className="mt-12 sm:mt-16">
-          <p className={subTitleClass}>Опрос в Telegram</p>
-          <p className={`mt-3 ${bodyClass}`}>
-            Спросила подписчиков о новой системе скидок и собрала ответы в
-            комментариях. Их ответы легли в основу онбординга.
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
           <p className={bodyClass}>
             Проанализировав рынок и вводные бизнеса по механике скидок,
             сформулировала несколько гипотез:
