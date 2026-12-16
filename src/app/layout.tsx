@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/react";
 import { AudioUnlock } from "@/components/AudioUnlock";
 import { CustomCursor } from "@/components/CustomCursor";
-import { Container } from "@/components/layout/Container";
 import { Navbar } from "@/components/layout/Navbar";
+import { PageFrame } from "@/components/layout/PageFrame";
 import "./globals.css";
 
 const GradualBlur = dynamic(() => import("@/components/GradualBlur"), { ssr: false });
@@ -58,10 +58,8 @@ export default function RootLayout({
         />
         <AudioUnlock />
         <CustomCursor />
+        <PageFrame>{children}</PageFrame>
         <Navbar />
-        <Container>
-          <main className="pt-[88px] sm:pt-28">{children}</main>
-        </Container>
         <GradualBlur
           target="page"
           position="bottom"
