@@ -85,12 +85,6 @@ body {
     /* отступ под таббар; внутри колонки, чтобы левая часть держалась до самого низа */
     padding-bottom: 140px;
   }
-
-  .home-tabbar {
-    left: var(--home-right-center, 50%);
-    right: auto;
-    transform: translateX(-50%);
-  }
 }
 
 @media (min-width: 1280px) {
