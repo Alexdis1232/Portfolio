@@ -269,7 +269,8 @@ export function FaberlicCaseStudy() {
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-10 sm:mt-12">
-          <RichText text={contextText} />
+          <p className={subTitleClass}>Накопительная скидка 20-26%</p>
+          <RichText className="mt-3" text={contextText} />
         </ScrollReveal>
 
         <div className="mt-8 flex w-full flex-col gap-8 sm:mt-10 sm:gap-10">
