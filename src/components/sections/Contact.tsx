@@ -102,7 +102,7 @@ export function Contact() {
 
       <div
         aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-24 z-[999] flex justify-center px-4 transition-all duration-300 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-28 z-[999] sm:bottom-32 flex justify-center px-4 transition-all duration-300 ${
           copied ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
         }`}
       >

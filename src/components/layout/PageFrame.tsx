@@ -17,7 +17,7 @@ export function PageFrame({ children }: { children: ReactNode }) {
 
   return (
     <Container>
-      <main className="pb-28 pt-6 sm:pt-10">{children}</main>
+      <main className="pb-36 pt-6 sm:pt-10">{children}</main>
     </Container>
   );
 }

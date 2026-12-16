@@ -42,12 +42,12 @@ body {
 .home-split {
   max-width: 890px;
   margin: 0 auto;
-  padding: 0 16px 112px;
+  padding: 0 16px 120px;
 }
 
 @media (min-width: 640px) {
   .home-split {
-    padding: 0 24px 112px;
+    padding: 0 24px 140px;
   }
 }
 
@@ -83,7 +83,13 @@ body {
     zoom: var(--right-zoom, 0.62);
     overflow-x: clip;
     /* отступ под таббар; внутри колонки, чтобы левая часть держалась до самого низа */
-    padding-bottom: 112px;
+    padding-bottom: 140px;
+  }
+
+  .home-tabbar {
+    left: var(--home-right-center, 50%);
+    right: auto;
+    transform: translateX(-50%);
   }
 }
 
