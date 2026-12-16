@@ -201,13 +201,22 @@ const bodyClass = "text-[15px] leading-[1.65] text-[#6D6868] sm:text-[19px]";
 const mediaClass =
   "block h-auto w-full max-w-full rounded-[16px] sm:rounded-[24px]";
 
+// Все картинки кейса выгружены из Figma в 2x: 1780 px в ширину.
+const caseImageHeights: Record<string, number> = {
+  "/kabinetpv/problem-1-pretenzia.png": 1070,
+  "/kabinetpv/problem-2-forma.png": 1070,
+  "/kabinetpv/problem-3-sohranit.png": 1070,
+  "/kabinetpv/problem-4-spisok.png": 1070,
+};
+
 function CaseImage({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      width={1780}
+      height={caseImageHeights[src] ?? 1218}
       decoding="async"
       className={mediaClass}
     />
@@ -269,16 +278,11 @@ export function KabinetPvCaseStudy() {
       </LoadFadeIn>
 
       <ScrollReveal className={textToImageGap}>
-        <div className="aspect-square overflow-hidden rounded-[24px] sm:aspect-auto sm:rounded-[40px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/kabinet%20pv%20keys.png"
-            alt="Кабинет ПВ — ключевые экраны мобильного приложения"
-            width={890}
-            height={536}
-            loading="lazy"
-            decoding="async"
-            className="block h-full w-full object-cover object-center sm:h-auto"
+        <div className="aspect-square overflow-hidden rounded-[24px] sm:aspect-[890/534] sm:rounded-[40px]">
+          <ResponsiveVideo
+            mobileSrc="/kabinetpv/hero-showreel.mp4"
+            desktopSrc="/kabinetpv/hero-showreel.mp4"
+            className="block h-full w-full object-cover object-center"
           />
         </div>
       </ScrollReveal>
