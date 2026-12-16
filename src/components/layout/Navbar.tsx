@@ -2,53 +2,103 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
 import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 
 const buttonBase =
   "press-bounce flex h-12 items-center justify-center rounded-full text-[15px] transition-colors duration-200 ease-in-out sm:h-16 sm:text-[18px]";
 
-const navButtonClass = `${buttonBase} nav-hover px-6 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
-const cvButtonClass = `${buttonBase} cv-hover px-7 text-white bg-black active:bg-[#292929] sm:px-11`;
+const navButtonClass = `${buttonBase} nav-hover shrink-0 px-5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
+const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-6 text-white bg-black active:bg-[#292929] sm:px-11`;
 
-function TabLink({
-  href,
-  label,
-  className,
-  onPress,
-}: {
-  href: string;
-  label: string;
-  className: string;
-  onPress: () => void;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`${className} shrink-0`}
-      onPointerDown={(event) => {
-        if (event.button !== 0) return;
-        onPress();
-      }}
-    >
-      {label}
-    </Link>
-  );
+const EMAIL = "antonyuk10@gmail.com";
+
+const contactLinks = [
+  { label: "tg", href: "https://t.me/podrazhayu" },
+  { label: "email", href: `mailto:${EMAIL}` },
+  { label: "in", href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214" },
+];
+
+async function copyToClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch {}
+    document.body.removeChild(ta);
+  }
 }
 
-/** Нижний таббар: раньше был верхним навбаром */
+/** Нижний таббар: контакты и CV (раньше были верхний навбар и подвал «Связаться со мной») */
 export function Navbar() {
   const playClick = useButtonClickSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
-  const homeLink = { href: isProjectPage ? "/" : "/#projects", label: isProjectPage ? "главная" : "кейсы" };
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const onPointerDown = (event: React.PointerEvent) => {
+    if (event.button !== 0) return;
+    playClick();
+  };
+
+  const copyEmail = async () => {
+    await copyToClipboard(EMAIL);
+    setCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
-      <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1.5 p-2 sm:gap-2 sm:p-3">
-        <TabLink href={homeLink.href} label={homeLink.label} className={navButtonClass} onPress={playClick} />
-        <TabLink href="/#contact" label="контакты" className={navButtonClass} onPress={playClick} />
-        <TabLink href="/cv" label="CV" className={cvButtonClass} onPress={playClick} />
-      </nav>
-    </div>
+    <>
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
+        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1.5 p-2 sm:gap-2 sm:p-3">
+          {isProjectPage ? (
+            <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
+              главная
+            </Link>
+          ) : null}
+          {contactLinks.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target={item.label === "email" ? undefined : "_blank"}
+              rel={item.label === "email" ? undefined : "noopener noreferrer"}
+              className={navButtonClass}
+              onPointerDown={onPointerDown}
+              onClick={(event) => {
+                if (item.label === "email") {
+                  event.preventDefault();
+                  void copyEmail();
+                }
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+          <Link href="/cv" className={cvButtonClass} onPointerDown={onPointerDown}>
+            CV
+          </Link>
+        </nav>
+      </div>
+
+      <div
+        aria-live="polite"
+        className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
+          copied ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
+          Почта скопирована
+        </div>
+      </div>
+    </>
   );
 }

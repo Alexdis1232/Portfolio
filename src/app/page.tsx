@@ -4,7 +4,6 @@ import { Career } from "@/components/sections/Career";
 import { Projects } from "@/components/sections/Projects";
 import { Concepts } from "@/components/sections/Concepts";
 import { Tools } from "@/components/sections/Tools";
-import { Contact } from "@/components/sections/Contact";
 import { HomeRightColumn } from "@/components/layout/HomeRightColumn";
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
         <Concepts />
         <Tools />
         <PhotoCollage />
-        <Contact />
       </HomeRightColumn>
     </div>
   );
