@@ -203,7 +203,7 @@ h1.hero-title {
 /* десктоп: аватар 96px в левой колонке */
 @media (min-width: 1024px) {
   .hero-video-frame {
-    clip-path: inset(0 round 20px);
+    clip-path: inset(0 round 30px);
   }
 }
 
