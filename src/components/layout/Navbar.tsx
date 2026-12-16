@@ -16,7 +16,7 @@ const EMAIL = "antonyuk10@gmail.com";
 const contactLinks = [
   { label: "tg", href: "https://t.me/podrazhayu" },
   { label: "email", href: `mailto:${EMAIL}` },
-  { label: "in", href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214" },
+  { label: "link", href: "https://www.linkedin.com/in/alexandra-antonyuk-784493214" },
 ];
 
 async function copyToClipboard(text: string) {
