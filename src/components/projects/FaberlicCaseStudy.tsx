@@ -373,7 +373,7 @@ export function FaberlicCaseStudy() {
             Проанализировав рынок и вводные бизнеса по механике скидок,
             сформулировала несколько гипотез:
           </p>
-          <p className={`mt-4 ${subTitleClass}`}>Гипотезы:</p>
+          <p className={`mt-[31px] ${subTitleClass}`}>Гипотезы:</p>
         </ScrollReveal>
 
         <div className="mt-6 flex w-full flex-col gap-6 sm:mt-8 sm:gap-8">
