@@ -34,8 +34,7 @@ export function Hero() {
           style={{ fontFamily: "'Sexsmith', serif", letterSpacing: "0.01em" }}
         >
           Продуктовый дизайнер с 3 годами опыта в B2C и B2B продуктах в сферах{" "}
-          <span className="whitespace-nowrap">e-Commerce</span> и Pettech. Работаю в крупной{" "}
-          <span className="whitespace-nowrap">MLM-компании</span> над приложением Faberlic, ранее — в студии AGIMA с брендом Mars.
+          <span className="whitespace-nowrap">e-Commerce</span> и Pettech. Работаю над приложением Faberlic, ранее — в студии AGIMA с брендом Mars.
         </LoadFadeInH1>
       </div>
     </section>
