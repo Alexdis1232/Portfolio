@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback } from "react";
+import { Fragment, useCallback } from "react";
 import { LoadFadeIn, ScrollReveal, ScrollRevealH2 } from "@/components/ScrollReveal";
+import { ResponsiveVideo } from "@/components/ResponsiveVideo";
 import { ZoomableArea } from "@/components/ZoomableArea";
 import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 import { useProjectHoverSound } from "@/hooks/useProjectHoverSound";
@@ -57,52 +58,156 @@ function BackToKabinetPv() {
 const sexsmithStyle = { fontFamily: "'Sexsmith', serif" } as const;
 
 const textToImageGap = "mt-10 sm:mt-12";
+const h2Class =
+  "font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]";
+const subTitleClass =
+  "text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]";
+const bodyClass = "text-[15px] leading-[1.65] text-[#6D6868] sm:text-[19px]";
+const mediaClass =
+  "block h-auto w-full max-w-full rounded-[16px] sm:rounded-[24px]";
 
 const projectInfo = [
   { label: "Роль", value: "Продуктовый дизайнер" },
-  { label: "Направление", value: "B2B, B2C" },
-  { label: "Формат", value: "mobile" },
-  { label: "Год", value: "©2025" },
+  { label: "Направление", value: "B2C" },
+  { label: "Формат", value: "Mobile" },
+  { label: "Год", value: "2026" },
 ];
 
-const discountIntro =
-  "Faberlic отказался от системы кэшбэка и вернулся к схеме фиксированных скидок — 20% и 26%.";
+/**
+ * Текст из Figma: **…** — жирный, пустая строка — новый абзац,
+ * одиночный перенос — перенос строки внутри абзаца.
+ */
+function RichText({ text, className }: { text: string; className?: string }) {
+  const paragraphs = text.split(/\n\s*\n/);
+  return (
+    <div className={`flex flex-col gap-4 sm:gap-5 ${className ?? ""}`}>
+      {paragraphs.map((paragraph, pi) => (
+        <p key={pi} className={bodyClass}>
+          {paragraph.split("\n").map((line, li) => (
+            <Fragment key={li}>
+              {li > 0 && <br />}
+              {line.split("**").map((part, i) =>
+                i % 2 === 1 ? (
+                  <span key={i} className="font-bold">
+                    {part}
+                  </span>
+                ) : (
+                  <Fragment key={i}>{part}</Fragment>
+                ),
+              )}
+            </Fragment>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+// Все картинки кейса выгружены из Figma в 2x: 1780 px в ширину.
+function CaseImage({
+  src,
+  alt,
+  height = 1217,
+}: {
+  src: string;
+  alt: string;
+  height?: number;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      width={1780}
+      height={height}
+      decoding="async"
+      className={mediaClass}
+    />
+  );
+}
+
+const contextText =
+  "После перехода Faberlic на новую систему скидок 20-26% возникла необходимость понятно представить её условия в мобильном приложении.\n\nОсновная сложность заключалась в том, чтобы помочь консультантам не терять свою скидку: вовремя понимать, сколько баллов осталось набрать до конца периода, чтобы сохранить 26%.";
+
+const contextBlocks = [
+  {
+    label: "Что делала:",
+    text: "Отвечала за проектирование функциональности скидок 20-26% в мобильном приложении Faberlic.",
+  },
+  {
+    label: "Задача:",
+    text: "Моей задачей было спроектировать интерфейс, который поможет пользователям разобраться в механике скидок, отслеживать прогресс и своевременно выполнять условия для сохранения максимальной выгоды.",
+  },
+];
 
 const discountCards = [
   {
     percent: "20%",
-    title: "Скидка для всех новичков сразу после регистрации",
-    condition: "быть авторизованным пользователем",
+    title: "Базовая скидка",
+    text: "Доступна новым пользователям при выполнении заказа от 1 тыс. рублей",
   },
   {
     percent: "26%",
-    title: "Максимальная скидка на продукцию",
-    condition:
-      "набрать 50 баллов за текущий период (1 балл = 100 рублей). Если не выполнить в следующем периоде — скидка снизится до 20%. Восстановить можно в любой момент, снова набрав 50 баллов.",
-  },
-];
-
-const contextBlocks = [
-  {
-    label: "Задача",
-    text: "Спроектировать визуальное отображение скидок, чтобы пользователи могли легко отслеживать свою скидку, ориентировались в сроках окончания каждого периода не потеряв выгоду.",
-  },
-  {
-    label: "Бизнес-цель",
-    text: "Увеличение LTV и среднего чека покупателя за счет наглядной демонстрации упущенной выгоды, а также повышение возвращаемости клиентов (Retention) при повторных заказах.",
-  },
-  {
-    label: "Целевая аудитория",
-    text: "Консультанты, покупатели.",
+    title: "Максимальная скидка",
+    text: "Требует выполнения условия в 50 баллов за период (1 балл = 100 рублей).",
   },
 ];
 
 const faberlicHypotheses = [
-  "Если показать сколько баллов накоплено и сколько осталось до скидки 26% — пользователь поймёт что нужно сделать чтобы повысить свою выгоду и будет мотивирован делать заказы.",
-  "Если указать до какого числа действует текущая скидка — пользователь будет понимать когда нужно успеть сделать заказ и не потеряет выгоду из-за незнания сроков.",
-  "Если указать до какого числа действует текущая скидка — пользователь будет понимать когда нужно успеть сделать заказ и не потеряет выгоду из-за незнания сроков.",
-  "Если показывать прогресс-бар с баллами прямо в профиле для всех пользователей — каждый будет видеть свой статус без дополнительных действий и захочет его улучшить.",
-  "Если вынести счётчик накопленных баллов как отдельный элемент интерфейса — пользователь всегда будет знать свой текущий результат и сможет ориентироваться в своём прогрессе.",
+  "Если рассказать о стартовой скидке 20% ещё до регистрации, новый пользователь охотнее зарегистрируется и сделает первый заказ.",
+  "Если показать пользователю его текущую скидку прямо в профиле, он будет понимать, что теряет, и чаще будет её удерживать.",
+  "Если показать, сколько баллов уже набрано и сколько осталось до 26%, пользователь охотнее доберёт недостающее в текущем заказе.",
+  "Если показать срок, до которого нужно выполнить условие, пользователь не пропустит конец периода и реже будет слетать на 20%.",
+];
+
+const solutions: { title?: string; text: string; image: string; alt: string }[] = [
+  {
+    title: "Онбординг. Знакомство со скидкой",
+    text: "Чтобы новые пользователи узнавали о преимуществах программы ещё до регистрации, я включила информацию о скидках в онбординг.\n\nОн знакомит пользователя с основными преимуществами приложения, стартовой скидкой и возможностью получить персональную помощь консультанта.",
+    image: "/faberlic/solution-onboarding.png",
+    alt: "Faberlic — экраны онбординга",
+  },
+  {
+    title: "Точки входа в авторизацию",
+    text: "Разместила информацию о стартовой скидке 20% в ключевых точках пользовательского пути: на главной странице, в корзине и профиле.\n\nПри взаимодействии с баннером пользователь переходит к авторизации, где может узнать условия получения скидки.\n\nТак предложение о выгоде становится доступным ещё до регистрации, а пользователь видит его в контексте своих действий.",
+    image: "/faberlic/solution-auth.png",
+    alt: "Faberlic — авторизация при добавлении в корзину и в профиле",
+  },
+  {
+    title: "Скидка и баллы в профиле",
+    text: "Разместила блок со скидкой в профиле — разделе, где пользователь уже взаимодействует со своими личными данными и заказами.\n\nВ нём отображаются текущий размер скидки и количество набранных баллов.",
+    image: "/faberlic/solution-profile.png",
+    alt: "Faberlic — скидка и баллы в профиле",
+  },
+  {
+    text: "По нажатию на блок со скидкой открывается дополнительная шторка с условиями программы.\n\nВ ней пользователь может узнать размер доступной скидки, минимальную сумму заказа, прогресс по баллам и требования для получения максимальной выгоды.\nТак основная информация остаётся компактной, а подробные условия доступны в один клик.",
+    image: "/faberlic/solution-drawer.png",
+    alt: "Faberlic — шторка с условиями скидки",
+  },
+  {
+    title: "Поиск оптимального расположения прогресса",
+    text: "На первом этапе я рассматривала размещение блока со скидкой непосредственно на главной странице.\n\nОднако такое решение создавало визуальный акцент на механике, которая актуальна преимущественно для консультантов, в то время как основная часть аудитории использует базовую скидку 20%.\n\nПоэтому я отказалась от постоянного размещения прогресса на главной и перенесла его в шторку.\n\nТак информация о накоплении баллов остаётся доступной заинтересованным пользователям, не перегружая основной сценарий покупки.",
+    image: "/faberlic/solution-placement.png",
+    alt: "Faberlic — вариант с прогрессом на главной",
+  },
+  {
+    title: "Ответы на частые вопросы",
+    text: "Чтобы пользователям не приходилось самостоятельно искать правила программы или обращаться в поддержку, добавила FAQ непосредственно в шторку со скидкой.\n\nЭто помогает разобраться в механике программы в контексте текущего пользовательского сценария.",
+    image: "/faberlic/solution-faq.png",
+    alt: "Faberlic — ответы на частые вопросы в шторке",
+  },
+  {
+    title: "Информация о скидке в корзине",
+    text: "Добавила подсказку о минимальной сумме заказа, необходимой для применения скидки 20%.\nПользователь видит условие непосредственно перед оформлением заказа и может понять, какую сумму необходимо добрать, чтобы воспользоваться скидкой.\n\nТак информация о выгоде становится частью сценария покупки, а не отдельным правилом, которое нужно искать самостоятельно.",
+    image: "/faberlic/solution-cart.png",
+    alt: "Faberlic — подсказка о скидке в корзине",
+  },
+  {
+    title: "Напоминание об окончании периода",
+    text: "Чтобы пользователи не пропускали момент подтверждения максимальной скидки, добавила отображение срока до окончания расчётного периода.\nВ профиле появляется напоминание с количеством оставшихся дней и необходимым количеством баллов для сохранения скидки 26%.\nЭто помогает консультанту оценить, сколько времени осталось для выполнения условия, и спланировать дальнейшие покупки.",
+    image: "/faberlic/solution-reminder.png",
+    alt: "Faberlic — напоминание о конце периода",
+  },
 ];
 
 export function FaberlicCaseStudy() {
@@ -124,14 +229,14 @@ export function FaberlicCaseStudy() {
               className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px] lg:text-[52px]"
               style={sexsmithStyle}
             >
-              Faberlic
+              Приложение Faberlic
             </h1>
 
             <p className="mt-6 max-w-[640px] text-[15px] leading-[1.65] text-[#6D6868]">
               Faberlic — российская косметическая компания прямых продаж.
               Производит косметику, парфюмерию, одежду и товары для дома,
               распространяя их через сеть независимых консультантов в 12
-              странах
+              странах.
             </p>
           </div>
 
@@ -149,45 +254,62 @@ export function FaberlicCaseStudy() {
       </LoadFadeIn>
 
       <ScrollReveal className={textToImageGap}>
-        <div className="aspect-square overflow-hidden rounded-[24px] sm:aspect-auto sm:rounded-[40px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/faberlic%20keys%20mobilka.png"
-            alt="Faberlic — ключевые экраны мобильного приложения"
-            width={1080}
-            height={894}
-            loading="lazy"
-            decoding="async"
-            className="block h-full w-full object-cover object-center sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/faberlic%20keys.png"
-            alt="Faberlic — ключевые экраны мобильного приложения"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full object-cover object-center sm:block"
+        <div className="aspect-square overflow-hidden rounded-[24px] sm:aspect-[890/535] sm:rounded-[40px]">
+          <ResponsiveVideo
+            mobileSrc="/faberlic/hero.mp4"
+            desktopSrc="/faberlic/hero.mp4"
+            className="block h-full w-full object-cover object-center"
           />
         </div>
       </ScrollReveal>
 
       <section className="mt-[52px] sm:mt-[68px]">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Контекст
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-10 sm:mt-12">
-          <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-            {discountIntro}
+          <RichText text={contextText} />
+        </ScrollReveal>
+
+        <div className="mt-8 flex w-full flex-col gap-8 sm:mt-10 sm:gap-10">
+          {contextBlocks.map((block) => (
+            <ScrollReveal key={block.label} className="w-full">
+              <p className={subTitleClass}>{block.label}</p>
+              <p className={`mt-3 ${bodyClass}`}>{block.text}</p>
+            </ScrollReveal>
+          ))}
+        </div>
+
+        <ScrollReveal className="mt-12 sm:mt-16">
+          <p className={subTitleClass}>Целевая аудитория:</p>
+          <p className={`mt-3 ${bodyClass}`}>
+            В приложении две основные группы пользователей с разными
+            сценариями покупок и мотивацией.
           </p>
         </ScrollReveal>
 
-        <div className="mt-6 flex w-full flex-col gap-4 sm:mt-8 sm:gap-5">
+        <ScrollReveal className={textToImageGap}>
+          <CaseImage
+            src="/faberlic/audience.png"
+            alt="Faberlic — аудитории: покупатель и консультант"
+            height={1070}
+          />
+        </ScrollReveal>
+
+        <ScrollReveal className="mt-10 sm:mt-12">
+          <p className={bodyClass}>
+            Для покупателей важно сразу понимать размер доступной скидки, а
+            для консультантов — дополнительно отслеживать прогресс и сроки
+            выполнения условий.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal className="mt-12 sm:mt-16">
+          <p className={subTitleClass}>Механика скидок</p>
+        </ScrollReveal>
+
+        <div className="mt-6 grid w-full grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
           {discountCards.map((card) => (
             <ScrollReveal
               key={card.percent}
@@ -198,83 +320,68 @@ export function FaberlicCaseStudy() {
                   {card.percent}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
+                  <p className="text-[15px] font-semibold leading-[1.4] text-[#0F0F0F] sm:text-[18px]">
                     {card.title}
                   </p>
-                  <p className="mt-2 text-[15px] leading-[1.65] text-[#6D6868] sm:text-[19px]">
-                    <span className="font-bold text-[#0F0F0F]">Условие: </span>
-                    {card.condition}
+                  <p className="mt-2 text-[15px] leading-[1.5] text-[#6D6868] sm:text-[16px]">
+                    {card.text}
                   </p>
                 </div>
               </div>
             </ScrollReveal>
           ))}
         </div>
-
-        <div className="mt-8 flex w-full flex-col gap-8 sm:mt-10 sm:gap-10">
-          {contextBlocks.map((block) => (
-            <ScrollReveal key={block.label} className="w-full">
-              <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-                {block.label}
-              </p>
-              <p className="mt-3 text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-                {block.text}
-              </p>
-            </ScrollReveal>
-          ))}
-        </div>
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Исследование
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-6 sm:mt-8">
-          <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-            Скидка работает для обеих аудиторий, но по-разному. Покупателям
-            вполне хватает базовых 20% — они не гонятся за объёмом. А вот
-            консультантам важно держать руку на пульсе: пропустив нужное
-            количество баллов — ты теряешь скидку и статус.
+          <p className={subTitleClass}>Анализ рынка</p>
+          <p className={`mt-3 ${bodyClass}`}>
+            Прямой конкурент Oriflame: скидка 15% бесплатно или 20% за 499 ₽,
+            баллы на неё не влияют. Бонусы, кошелёк и команда разбросаны по
+            кабинету.
           </p>
         </ScrollReveal>
 
         <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/personi%20mobilka.png"
-            alt="Faberlic — портреты аудиторий: покупатель и консультант"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
+          <CaseImage
+            src="/faberlic/research-oriflame.png"
+            alt="Oriflame — экраны приложения"
+            height={1216}
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/personi.png"
-            alt="Faberlic — портреты аудиторий: покупатель и консультант"
-            width={1780}
-            height={1217}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
+        </ScrollReveal>
+
+        <ScrollReveal className="mt-10 sm:mt-12">
+          <p className={bodyClass}>
+            В программах лояльности WB и Яндекс Плюс пользователь может
+            отслеживать продвижение к следующему уровню.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal className={textToImageGap}>
+          <CaseImage
+            src="/faberlic/research-yandex-wb.png"
+            alt="Яндекс Плюс и WB — уровни программы лояльности"
+            height={1216}
           />
         </ScrollReveal>
 
         <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Гипотезы
+          <p className={bodyClass}>
+            Проанализировав рынок и вводные бизнеса по механике скидок,
+            сформулировала несколько гипотез:
           </p>
+          <p className={`mt-4 ${subTitleClass}`}>Гипотезы:</p>
         </ScrollReveal>
 
         <div className="mt-6 flex w-full flex-col gap-6 sm:mt-8 sm:gap-8">
-          {faberlicHypotheses.map((text, index) => (
+          {faberlicHypotheses.map((text) => (
             <ScrollReveal
-              key={`${index}-${text.slice(0, 20)}`}
+              key={text.slice(0, 30)}
               className="flex w-full items-start gap-4 sm:gap-5"
             >
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF9E0] sm:h-14 sm:w-14">
@@ -287,276 +394,87 @@ export function FaberlicCaseStudy() {
                   className="h-3.5 w-3.5 object-contain sm:h-7 sm:w-7"
                 />
               </div>
-              <p className="min-w-0 flex-1 text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-                {text}
-              </p>
+              <p className={`min-w-0 flex-1 ${bodyClass}`}>{text}</p>
             </ScrollReveal>
           ))}
         </div>
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Решение
         </ScrollRevealH2>
 
-        <ScrollReveal className="mt-6 sm:mt-8">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Дизайн. Юзабилити тест
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Отрисовала итоговые 2 варианта для юзабилити теста с двумя
-            вариантами отображения скидки. По результатам пользователи
-            выбрали <span className="font-bold">Вариант А</span> — линейная
-            шкала с прогрессом оказалась понятнее: сразу видно где ты
-            находишься и сколько осталось до следующего уровня.{" "}
-            <span className="font-bold">Вариант Б</span> воспринимался как
-            набор отдельных кликабельных элементов — чтобы узнать сколько
-            баллов осталось, нужно было открывать шторку через «Подробнее»,
-            что создавало лишний шаг
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/AB%20test%20progress%20mobilka.png"
-            alt="Faberlic — юзабилити тест вариантов прогресса скидки"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/AB%20test%20progress.png"
-            alt="Faberlic — юзабилити тест вариантов прогресса скидки"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Варианты юзабилити теста
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Итоговый вариант
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            На основе результатов теста доработала Вариант А — добавила
-            шторку с детальной информацией: текущая скидка, количество
-            набранных баллов и условие для перехода на следующий уровень
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/skidki%20progress%20mobilka.png"
-            alt="Faberlic — итоговый экран прогресса скидки"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/skidki%20progress.png"
-            alt="Faberlic — итоговый экран прогресса скидки"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Итоговый вариант
-          </p>
-        </ScrollReveal>
+        {solutions.map((item, index) => (
+          <div key={item.image}>
+            <ScrollReveal className={index === 0 ? "mt-6 sm:mt-8" : "mt-12 sm:mt-16"}>
+              {item.title && <p className={subTitleClass}>{item.title}</p>}
+              <RichText
+                text={item.text}
+                className={item.title ? "mt-4 sm:mt-6" : undefined}
+              />
+            </ScrollReveal>
+            <ScrollReveal className={textToImageGap}>
+              <CaseImage
+                src={item.image}
+                alt={item.alt}
+                height={item.image.endsWith("onboarding.png") ? 1216 : 1217}
+              />
+            </ScrollReveal>
+          </div>
+        ))}
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
-          Результаты
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
+          Результат
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-6 sm:mt-8">
-          <p className="text-[15px] sm:text-[19px] leading-[1.65] text-[#6D6868]">
-            Функционал находится в продакшене, данные продолжают собираться.
-            Ключевой метрикой успеха будет{" "}
-            <span className="font-bold">
-              рост доли пользователей которые достигают скидки 26% за период
-            </span>{" "}
-            — это покажет что механика прогресса мотивирует делать больше
-            заказов
+          <p className={bodyClass}>
+            Доля пользователей, которые удерживают скидку 26% следующий
+            период, выросла на 12% за месяц. Средний чек увеличился на 4%,
+            потому что люди добирали баллы до 50, чтобы не потерять скидку.
           </p>
         </ScrollReveal>
       </section>
 
       <section className="mt-16 sm:mt-20">
-        <ScrollRevealH2
-          className="font-sexsmith text-[32px] font-normal leading-[1.1] text-[#0F0F0F] sm:text-[48px]"
-          style={sexsmithStyle}
-        >
+        <ScrollRevealH2 className={h2Class} style={sexsmithStyle}>
           Что ещё делала
         </ScrollRevealH2>
 
         <ScrollReveal className="mt-10 sm:mt-12">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Личные данные
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Переработала экран с личными данными — разделила его на две
-            части: нередактируемые поля и редактируемые. Это упростило
-            навигацию и <span className="font-bold">сократило длину экрана на 10%</span>. Также добавила
-            возможность подтверждать почту прямо в приложении и подсветила
-            статусы верификации понятными индикаторами. В результате
-            пользователи стали{" "}
-            <span className="font-bold">
-              быстрее находить нужные данные, а CR подтверждённой почты вырос
-            </span>
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/lichn%20dun%20mobilka.png"
-            alt="Faberlic — экран личных данных до и после"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/lichn%20dun.png"
-            alt="Faberlic — экран личных данных до и после"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Личные данные
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Онбординг
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
-            Перед проектированием провела быстрый опрос среди консультантов в
-            группе Telegram — спросила какие возможности приложения новички
-            узнают слишком поздно. На основе ответов отобрала три ключевых
-            момента и оформила их в онбординг-экраны. Минимум текста — только
-            самое важное, чтобы не перегружать пользователя с первых шагов. По
-            итогу метрика Time on Screen составила 4 секунды, что говорит о
-            заинтересованности пользователей
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/onbording%20mobilka.png"
-            alt="Faberlic — экраны онбординга"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/onbording.png"
-            alt="Faberlic — экраны онбординга"
-            width={1780}
-            height={1216}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Онбординг
-          </p>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            Карточки &quot;Мои события&quot;
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
+          <p className={subTitleClass}>Итоги года в Faberlic</p>
+          <p className={`mt-4 sm:mt-6 ${bodyClass}`}>
             Спроектировала экраны с визуальным отображением статистики
-            консультанта за период. Пользователям важно не только видеть
-            свои результаты, но и делиться ими в соцсетях. Таким образом
-            повышается вовлечённость в приложение
+            консультанта за период. Пользователям важно не только видеть свои
+            результаты, но и делиться ими в соцсетях. Таким образом
+            повышается вовлечённость в приложение.
           </p>
         </ScrollReveal>
 
         <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/Faberlic%20moi%20sob%20mobilka.png"
-            alt="Faberlic — карточки «Мои события»"
-            width={1080}
-            height={1080}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/Faberlic%20moi%20sob.png"
-            alt="Faberlic — карточки «Мои события»"
-            width={1780}
-            height={1070}
-            loading="lazy"
-            decoding="async"
-            className="hidden h-auto w-full max-w-full rounded-[24px] sm:block"
-          />
-          <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
-            Статистика в карточках
-          </p>
+          <div className="aspect-[1780/1070] overflow-hidden rounded-[16px] sm:rounded-[24px]">
+            <ResponsiveVideo
+              mobileSrc="/faberlic/year-results.mp4"
+              desktopSrc="/faberlic/year-results.mp4"
+              className="block h-full w-full object-cover object-center"
+            />
+          </div>
         </ScrollReveal>
 
         <ScrollReveal className="mt-12 sm:mt-16">
-          <p className="text-[15px] font-bold leading-[1.4] text-[#0F0F0F] sm:text-[19px]">
-            3D. Визуальная айдентика
-          </p>
-          <p className="mt-4 text-[15px] leading-[1.65] text-[#6D6868] sm:mt-6 sm:text-[19px]">
+          <p className={subTitleClass}>3D. Визуальная айдентика</p>
+          <p className={`mt-4 sm:mt-6 ${bodyClass}`}>
             Отвечала за 3D-иконки в приложении — писала промпты и
             генерировала их с помощью AI-инструментов. Формировала единый
-            визуальный стиль делая интерфейс более живым и узнаваемым
+            визуальный стиль делая интерфейс более живым и узнаваемым.
           </p>
         </ScrollReveal>
 
         <ScrollReveal className={textToImageGap}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/3D.png"
-            alt="Faberlic — 3D-иконки"
-            width={1780}
-            height={1726}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full max-w-full rounded-[16px] sm:rounded-[24px]"
-          />
+          <CaseImage src="/3D.png" alt="Faberlic — 3D-иконки" height={1726} />
           <p className="mt-3 text-center text-[15px] leading-none text-[#C7C7C7] sm:mt-6">
             3D иконки
           </p>
@@ -574,7 +492,7 @@ export function FaberlicCaseStudy() {
         className="mt-8 flex justify-center sm:mt-10"
         viewport={{ once: true, amount: 0.08 }}
       >
-        <p className="text-[14px] text-[#C7C7C7]">Alexandra Antonyuk ♥ 2025</p>
+        <p className="text-[14px] text-[#C7C7C7]">Alexandra Antonyuk ♥ 2026</p>
       </ScrollReveal>
     </article>
     </ZoomableArea>
