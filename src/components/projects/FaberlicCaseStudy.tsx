@@ -455,11 +455,13 @@ export function FaberlicCaseStudy() {
         </ScrollReveal>
 
         <ScrollReveal className={textToImageGap}>
-          <CaseImage
-            src="/faberlic/year-results.png"
-            alt="Faberlic — итоги года"
-            height={1070}
-          />
+          <div className="aspect-[1780/1070] overflow-hidden rounded-[16px] sm:rounded-[24px]">
+            <ResponsiveVideo
+              mobileSrc="/faberlic/year-results.mp4"
+              desktopSrc="/faberlic/year-results.mp4"
+              className="block h-full w-full object-cover object-center"
+            />
+          </div>
         </ScrollReveal>
 
         <ScrollReveal className="mt-12 sm:mt-16">
