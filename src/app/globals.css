@@ -81,7 +81,6 @@ body {
     flex: none;
     width: 890px;
     zoom: var(--right-zoom, 0.62);
-    overflow-x: clip;
     /* отступ под таббар; внутри колонки, чтобы левая часть держалась до самого низа */
     padding-bottom: 140px;
   }

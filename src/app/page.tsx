@@ -18,7 +18,10 @@ export default function Home() {
         <Projects />
         <Concepts />
         <Tools />
-        <PhotoCollage />
+        {/* коллаж шире колонки: обрезаем только его, чтобы повёрнутые при наведении карточки не резались */}
+        <div className="overflow-x-clip">
+          <PhotoCollage />
+        </div>
       </HomeRightColumn>
     </div>
   );
