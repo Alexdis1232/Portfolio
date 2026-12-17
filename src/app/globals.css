@@ -120,31 +120,19 @@ body {
   pointer-events: none;
   background-image: radial-gradient(circle, #d9d9d9 1px, transparent 1px);
   background-size: 14px 14px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 60% 55% at 50% 35%,
-    black 25%,
-    transparent 75%
+  /* Точки идут из левого верхнего угла и тают к противоположному углу */
+  -webkit-mask-image: linear-gradient(
+    to bottom right,
+    black 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 85%
   );
-  mask-image: radial-gradient(
-    ellipse 60% 55% at 50% 35%,
-    black 25%,
-    transparent 75%
+  mask-image: linear-gradient(
+    to bottom right,
+    black 0%,
+    rgba(0, 0, 0, 0.45) 40%,
+    transparent 85%
   );
-}
-
-@media (max-width: 639px) {
-  .hero-section::before {
-    -webkit-mask-image: radial-gradient(
-      ellipse 95% 55% at 50% 35%,
-      black 25%,
-      transparent 80%
-    );
-    mask-image: radial-gradient(
-      ellipse 95% 55% at 50% 35%,
-      black 25%,
-      transparent 80%
-    );
-  }
 }
 
 main {
