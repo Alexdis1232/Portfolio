@@ -1,13 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Caveat } from "next/font/google";
 import BounceCards from "@/components/BounceCards";
+
+const handwritten = Caveat({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
 const PHOTOS = [5, 10, 7, 9, 8].map((n) => `/photos/photo-${n}.jpg`);
 
 const MAX_CARD = 320;
 const MIN_CARD = 64;
+/** Место под подпись «hiking lover» под карточками */
+const CAPTION_H = 20;
 
 /**
  * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
@@ -31,7 +40,9 @@ export function PhotoCards() {
   }, []);
 
   // Высота карточки = свободная высота блока (минус запас на поворот и тень), в пределах MIN..MAX
-  const card = box ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.h - 56)) : 0;
+  const card = box
+    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.h - 56 - CAPTION_H))
+    : 0;
   // Шаг веера: 5 карточек занимают ширину колонки, края могут немного выходить за неё
   const spread = box
     ? Math.max(card * 0.2, Math.min(card * 0.5, (box.w + 100 - card * 1.1) / 4))
@@ -41,22 +52,32 @@ export function PhotoCards() {
     <div
       ref={ref}
       className="hidden lg:flex lg:flex-1 lg:items-start lg:justify-center"
-      style={{ minHeight: MIN_CARD + 56 }}
+      style={{ minHeight: MIN_CARD + 56 + CAPTION_H }}
     >
       {box && card > 0 && (
-        <BounceCards
-          images={PHOTOS}
-          containerWidth={box.w}
-          containerHeight={Math.round(card) + 56}
-          cardSize={Math.round(card)}
-          spread={Math.round(spread)}
-          rotation={8}
-          animationDelay={0.6}
-          borderWidth={4}
-          radius={16}
-          pushDistance={Math.round(Math.max(spread * 0.8, card * 0.18))}
-          hoverScale={1.08}
-        />
+        <div
+          className="relative w-full"
+          style={{ height: Math.round(card) + 56 + CAPTION_H }}
+        >
+          <BounceCards
+            images={PHOTOS}
+            containerWidth={box.w}
+            containerHeight={Math.round(card) + 56}
+            cardSize={Math.round(card)}
+            spread={Math.round(spread)}
+            rotation={8}
+            animationDelay={0.6}
+            borderWidth={4}
+            radius={16}
+            pushDistance={Math.round(Math.max(spread * 0.8, card * 0.18))}
+            hoverScale={1.08}
+          />
+          <span
+            className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[34px] leading-none text-neutral-700`}
+          >
+            hiking lover
+          </span>
+        </div>
       )}
     </div>
   );
