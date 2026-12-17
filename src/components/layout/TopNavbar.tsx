@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { CONTAINER_MAX_WIDTH } from "@/config/layout";
-import { useButtonClickSound } from "@/hooks/useButtonClickSound";
+import { useNavSound } from "@/hooks/useButtonClickSound";
+import { preloadNavSound } from "@/lib/buttonClickSound";
 
 const buttonBase =
   "press-bounce flex items-center justify-center rounded-full transition-colors duration-200 ease-in-out";
@@ -36,7 +38,8 @@ function NavLink({
 
 /** Верхний навбар — только на мобилке и планшете (до lg). */
 export function TopNavbar() {
-  const playClick = useButtonClickSound();
+  const playClick = useNavSound();
+  useEffect(() => preloadNavSound(), []);
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
   if (pathname === "/cv") return null;

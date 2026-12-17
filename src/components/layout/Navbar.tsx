@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
-import { useButtonClickSound } from "@/hooks/useButtonClickSound";
+import { useEffect, useRef, useState } from "react";
+import { useNavSound } from "@/hooks/useButtonClickSound";
+import { preloadNavSound } from "@/lib/buttonClickSound";
 
 const buttonBase =
-  "press-bounce flex h-12 items-center justify-center rounded-full text-[15px] transition-colors duration-200 ease-in-out sm:h-16 sm:text-[18px]";
+  "press-bounce flex h-11 items-center justify-center rounded-full text-[14px] transition-colors duration-200 ease-in-out sm:h-14 sm:text-[16px]";
 
-const navButtonClass = `${buttonBase} nav-hover shrink-0 px-3.5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-10`;
-const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-11`;
+const navButtonClass = `${buttonBase} nav-hover shrink-0 px-3.5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-8`;
+const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-9`;
 
 const EMAIL = "antonyuk10@gmail.com";
 
@@ -41,7 +42,8 @@ async function copyToClipboard(text: string) {
 
 /** Нижний таббар: контакты и CV (раньше были верхний навбар и подвал «Связаться со мной») */
 export function Navbar() {
-  const playClick = useButtonClickSound();
+  const playClick = useNavSound();
+  useEffect(() => preloadNavSound(), []);
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
   const isCvPage = pathname === "/cv";
@@ -95,7 +97,7 @@ export function Navbar() {
       <>
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
           {/* «главная» отделена большим отступом, как на кейсах: она ведёт на другой экран */}
-          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
+          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-10 sm:p-2.5">
             <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
               главная
             </Link>
@@ -103,11 +105,11 @@ export function Navbar() {
               <button
                 type="button"
                 aria-label="Поделиться ссылкой"
-                className={`${buttonBase} nav-hover w-12 shrink-0 bg-gray-pill text-black active:bg-[#E8E8E8] sm:w-16`}
+                className={`${buttonBase} nav-hover w-11 shrink-0 bg-gray-pill text-black active:bg-[#E8E8E8] sm:w-14`}
                 onPointerDown={onPointerDown}
                 onClick={() => void shareCv()}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-[22px] sm:w-[22px]" aria-hidden>
                   <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                 </svg>
               </button>
@@ -117,7 +119,7 @@ export function Navbar() {
                 className={`${cvButtonClass} gap-2`}
                 onPointerDown={onPointerDown}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-[22px] sm:w-[22px]" aria-hidden>
                   <path d="M12 4v11" />
                   <path d="M8 11l4 4 4-4" />
                   <path d="M5 19h14" />
@@ -136,7 +138,7 @@ export function Navbar() {
     <>
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] hidden justify-center px-4 sm:bottom-6 lg:flex">
         {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
-        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
+        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-10 sm:p-2.5">
           {isProjectPage ? (
             <Link
               href="/"
