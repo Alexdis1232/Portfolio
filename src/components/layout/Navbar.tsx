@@ -94,26 +94,37 @@ export function Navbar() {
     return (
       <>
         <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
-          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1.5 p-1.5 sm:gap-3 sm:p-3">
+          {/* «главная» отделена большим отступом, как на кейсах: она ведёт на другой экран */}
+          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
             <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
               главная
             </Link>
-            <button
-              type="button"
-              className={navButtonClass}
-              onPointerDown={onPointerDown}
-              onClick={() => void shareCv()}
-            >
-              поделиться
-            </button>
-            <a
-              href="/resume.pdf"
-              download="Антонюк Александра — CV.pdf"
-              className={cvButtonClass}
-              onPointerDown={onPointerDown}
-            >
-              PDF
-            </a>
+            <div className="flex items-center gap-0.5">
+              <button
+                type="button"
+                aria-label="Поделиться ссылкой"
+                className={`${buttonBase} nav-hover w-12 shrink-0 bg-gray-pill text-black active:bg-[#E8E8E8] sm:w-16`}
+                onPointerDown={onPointerDown}
+                onClick={() => void shareCv()}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+              </button>
+              <a
+                href="/resume.pdf"
+                download="Антонюк Александра — CV.pdf"
+                className={`${cvButtonClass} gap-2`}
+                onPointerDown={onPointerDown}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                  <path d="M12 4v11" />
+                  <path d="M8 11l4 4 4-4" />
+                  <path d="M5 19h14" />
+                </svg>
+                PDF
+              </a>
+            </div>
           </nav>
         </div>
         {toastEl}

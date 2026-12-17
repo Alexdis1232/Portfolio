@@ -154,7 +154,7 @@ export default function CvPage() {
               Продуктовый дизайнер
             </p>
             <p className="mt-2 text-[14px] leading-[1.4] text-[#0F0F0F] sm:text-[15px]">
-              Middle · Полная занятость
+              3 года · Полная занятость
             </p>
 
             <p className={`mt-6 ${labelClass}`}>Контакты</p>
