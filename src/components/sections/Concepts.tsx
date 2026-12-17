@@ -152,12 +152,13 @@ const lgHalf = "lg:w-full lg:h-auto lg:aspect-[433/330]";
 const lgSquare = "lg:w-full lg:h-auto lg:aspect-square";
 
 /**
- * Ширина квадратной карточки на десктопе: сторона равна половине
- * высоты мобильного экрана в соседней колонке (минус подпись и отступ),
- * поэтому два квадрата столбиком встают вровень с мобилкой.
+ * Ряд «мобилка + два квадрата столбиком»: колонка с квадратами уже,
+ * чтобы квадраты были квадратными, а пара по высоте равнялась мобилке.
+ * Сторона квадрата = (высота мобилки − подпись и отступ ≈ 86px) / 2.
  */
-const SQUARE_CARD_WIDTH = "calc(100% * 488 / 281 / 2 - 43px)";
-const desktopSquares = new Set(["(06)", "(07)", "(11)", "(12)", "(13)"]);
+const SCREEN_COL = "calc((100% - 24px + 43px) / (1 + 488 / 281 / 2))";
+const screenLeftGrid = { gridTemplateColumns: `${SCREEN_COL} 1fr` };
+const screenRightGrid = { gridTemplateColumns: `1fr ${SCREEN_COL}` };
 
 const frameResponsiveClass: Record<string, string> = {
   "(01)": `${mobileTall} ${lgScreen}`,
@@ -323,12 +324,12 @@ const displayNumberMap: Record<string, string> = {
   "(09)": "(06)",
   "(06)": "(07)",
   "(07)": "(08)",
-  "(08)": "(09)",
-  "(13)": "(10)",
-  "(11)": "(11)",
-  "(12)": "(12)",
-  "(10)": "(13)",
-  "(14)": "(14)",
+  "(13)": "(09)",
+  "(11)": "(10)",
+  "(12)": "(11)",
+  "(10)": "(12)",
+  "(14)": "(13)",
+  "(08)": "(14)",
 }
 
 function ConceptFrame({
@@ -776,13 +777,11 @@ function ConceptsDesktopLayout() {
   const card = (number: string, className?: string) => {
     const concept =
       primaryByNumber[number] ?? bentoByNumber[number] ?? moreByNumber[number];
-    const isSquare = desktopSquares.has(number);
     return (
       <ConceptCardWrapper
         concept={concept}
         mobileCentered={false}
-        className={`${isSquare ? "ml-auto w-full" : ""} ${className ?? ""}`}
-        style={isSquare ? { maxWidth: SQUARE_CARD_WIDTH } : undefined}
+        className={className}
       />
     );
   };
@@ -804,7 +803,7 @@ function ConceptsDesktopLayout() {
       </div>
 
       {/* Мобилка + два квадрата столбиком */}
-      <div className="grid grid-cols-2 items-start gap-6">
+      <div className="grid items-start gap-6" style={screenLeftGrid}>
         {card("(09)")}
         <div className="flex min-w-0 flex-col gap-6">
           {card("(06)")}
@@ -812,13 +811,12 @@ function ConceptsDesktopLayout() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 items-start gap-6">
-        {card("(08)")}
-        {card("(13)")}
+      <div className="grid items-start gap-6" style={screenLeftGrid}>
+        <div className="col-start-2">{card("(13)")}</div>
       </div>
 
       {/* Два квадрата столбиком + мобилка */}
-      <div className="grid grid-cols-2 items-start gap-6">
+      <div className="grid items-start gap-6" style={screenRightGrid}>
         <div className="flex min-w-0 flex-col gap-6">
           {card("(11)")}
           {card("(12)")}
