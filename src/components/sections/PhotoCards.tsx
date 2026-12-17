@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BounceCards from "@/components/BounceCards";
 
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
-const PHOTOS = [1, 5, 6, 7, 8].map((n) => `/photos/photo-${n}.jpg`);
+const PHOTOS = [2, 5, 6, 7, 8].map((n) => `/photos/photo-${n}.jpg`);
 
 const MAX_CARD = 190;
 const MIN_CARD = 64;
