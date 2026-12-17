@@ -10,8 +10,8 @@ const MAX_CARD = 116;
 const MIN_CARD = 64;
 
 /**
- * Bounce Cards (React Bits) в левой колонке главной, между текстом и «Карьерой», только десктоп.
- * Размер карточек считается от ширины колонки; свободное место по высоте забирает «Карьера».
+ * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
+ * Размер карточек считается от ширины колонки; блок прижат к низу колонки.
  */
 export function PhotoCards() {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +36,7 @@ export function PhotoCards() {
   return (
     <div
       ref={ref}
-      className="hidden lg:mt-4 lg:flex lg:justify-center"
+      className="hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
       style={{ minHeight: card ? Math.round(card) + 56 : 150 }}
     >
       {box && card > 0 && (

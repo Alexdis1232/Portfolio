@@ -48,7 +48,7 @@ function CompanyLogo({ src, alt }: { src: string; alt: string }) {
 
 export function Career() {
   return (
-    <section id="info" className="pb-0 pt-[40px] sm:pt-[80px] lg:pt-2">
+    <section id="info" className="pb-0 pt-[40px] sm:pt-[80px] lg:pt-6">
       <LoadFadeIn>
         <p className="mb-[10px] text-sm text-[#A8A8A8]">Карьера</p>
         <div className="mb-10 h-px w-full bg-[#C7C7C7] lg:mb-4" />

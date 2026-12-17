@@ -11,8 +11,8 @@ export default function Home() {
     <div className="home-split">
       <aside className="home-left">
         <Hero />
-        <PhotoCards />
         <Career />
+        <PhotoCards />
       </aside>
 
       <HomeRightColumn>
