@@ -149,6 +149,15 @@ const mobileWideShort = "max-lg:w-full max-lg:aspect-[338/108]";
 const lgScreen = "lg:w-full lg:h-auto lg:aspect-[281/488]";
 const lgWide = "lg:w-full lg:h-auto lg:aspect-[586/488]";
 const lgHalf = "lg:w-full lg:h-auto lg:aspect-[433/330]";
+const lgSquare = "lg:w-full lg:h-auto lg:aspect-square";
+
+/**
+ * Ширина квадратной карточки на десктопе: сторона равна половине
+ * высоты мобильного экрана в соседней колонке (минус подпись и отступ),
+ * поэтому два квадрата столбиком встают вровень с мобилкой.
+ */
+const SQUARE_CARD_WIDTH = "calc(100% * 488 / 281 / 2 - 43px)";
+const desktopSquares = new Set(["(06)", "(07)", "(11)", "(12)", "(13)"]);
 
 const frameResponsiveClass: Record<string, string> = {
   "(01)": `${mobileTall} ${lgScreen}`,
@@ -156,14 +165,14 @@ const frameResponsiveClass: Record<string, string> = {
   "(03)": `${mobileTall} ${lgScreen}`,
   "(04)": `${mobileTall} ${lgScreen}`,
   "(05)": `${mobileWide} ${lgWide}`,
-  "(06)": `${mobileSquare} ${lgHalf}`,
-  "(07)": `${mobileSquare} ${lgHalf}`,
+  "(06)": `${mobileSquare} ${lgSquare}`,
+  "(07)": `${mobileSquare} ${lgSquare}`,
   "(08)": `${mobileWideShort} ${lgHalf}`,
   "(09)": `${mobileTall} ${lgScreen}`,
   "(10)": `${mobileTall} ${lgScreen}`,
-  "(11)": `${mobileSquare} ${lgHalf}`,
-  "(12)": `${mobileSquare} ${lgHalf}`,
-  "(13)": `${mobileSquare} ${lgHalf}`,
+  "(11)": `${mobileSquare} ${lgSquare}`,
+  "(12)": `${mobileSquare} ${lgSquare}`,
+  "(13)": `${mobileSquare} ${lgSquare}`,
   "(14)": `${mobileWide} ${lgWide}`,
 };
 
@@ -767,11 +776,13 @@ function ConceptsDesktopLayout() {
   const card = (number: string, className?: string) => {
     const concept =
       primaryByNumber[number] ?? bentoByNumber[number] ?? moreByNumber[number];
+    const isSquare = desktopSquares.has(number);
     return (
       <ConceptCardWrapper
         concept={concept}
         mobileCentered={false}
-        className={className}
+        className={`${isSquare ? "ml-auto w-full" : ""} ${className ?? ""}`}
+        style={isSquare ? { maxWidth: SQUARE_CARD_WIDTH } : undefined}
       />
     );
   };
