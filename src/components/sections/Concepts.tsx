@@ -141,22 +141,30 @@ const mobileSquare = "max-lg:w-full max-lg:aspect-square";
 const mobileWide = "max-lg:w-full max-lg:aspect-[338/278]";
 const mobileWideShort = "max-lg:w-full max-lg:aspect-[338/108]";
 
-/** Mobile: 161×294 / 161×161 / wide; lg: desktop sizes */
+/**
+ * Mobile: 161×294 / 161×161 / wide.
+ * lg: сетка в 2 колонки — мобильный экран на полколонки,
+ * десктопный на всю ширину, квадраты вдвое ниже мобильного экрана.
+ */
+const lgScreen = "lg:w-full lg:h-auto lg:aspect-[281/488]";
+const lgWide = "lg:w-full lg:h-auto lg:aspect-[586/488]";
+const lgHalf = "lg:w-full lg:h-auto lg:aspect-[433/330]";
+
 const frameResponsiveClass: Record<string, string> = {
-  "(01)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(02)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(03)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(04)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(05)": `${mobileWide} lg:w-[586px] lg:h-[488px] lg:aspect-auto`,
-  "(06)": `${mobileSquare} lg:w-[281px] lg:h-[281px] lg:aspect-auto`,
-  "(07)": `${mobileSquare} lg:w-[281px] lg:h-[281px] lg:aspect-auto`,
-  "(08)": `${mobileWideShort} lg:h-[108px] lg:aspect-auto`,
-  "(09)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(10)": `${mobileTall} lg:w-[281px] lg:h-[488px] lg:aspect-auto`,
-  "(11)": `${mobileSquare} lg:w-[281px] lg:h-[281px] lg:aspect-auto`,
-  "(12)": `${mobileSquare} lg:w-[281px] lg:h-[281px] lg:aspect-auto`,
-  "(13)": `${mobileSquare} lg:w-[281px] lg:h-[281px] lg:aspect-auto`,
-  "(14)": `${mobileWide} lg:w-[586px] lg:h-[488px] lg:aspect-auto`,
+  "(01)": `${mobileTall} ${lgScreen}`,
+  "(02)": `${mobileTall} ${lgScreen}`,
+  "(03)": `${mobileTall} ${lgScreen}`,
+  "(04)": `${mobileTall} ${lgScreen}`,
+  "(05)": `${mobileWide} ${lgWide}`,
+  "(06)": `${mobileSquare} ${lgHalf}`,
+  "(07)": `${mobileSquare} ${lgHalf}`,
+  "(08)": `${mobileWideShort} ${lgHalf}`,
+  "(09)": `${mobileTall} ${lgScreen}`,
+  "(10)": `${mobileTall} ${lgScreen}`,
+  "(11)": `${mobileSquare} ${lgHalf}`,
+  "(12)": `${mobileSquare} ${lgHalf}`,
+  "(13)": `${mobileSquare} ${lgHalf}`,
+  "(14)": `${mobileWide} ${lgWide}`,
 };
 
 const bentoFrameSize: Record<string, { width: number | string; height: number }> = {
@@ -299,20 +307,20 @@ const moreMediaClass: Record<string, string> = {
 
 const displayNumberMap: Record<string, string> = {
   "(04)": "(01)",
-  "(05)": "(02)",
-  "(01)": "(03)",
+  "(01)": "(02)",
+  "(05)": "(03)",
   "(02)": "(04)",
   "(03)": "(05)",
-  "(06)": "(06)",
-  "(07)": "(07)",
-  "(08)": "(08)",
-  "(09)": "(09)",
-  "(10)": "(10)",
+  "(09)": "(06)",
+  "(06)": "(07)",
+  "(07)": "(08)",
+  "(08)": "(09)",
+  "(13)": "(10)",
   "(11)": "(11)",
   "(12)": "(12)",
-  "(13)": "(13)",
+  "(10)": "(13)",
   "(14)": "(14)",
-};
+}
 
 function ConceptFrame({
   frame,
@@ -330,7 +338,7 @@ function ConceptFrame({
   if (frameSize && typeof frameSize.width === "number") {
     return (
       <div
-        className={`${frameClass} w-full ${getFrameRadiusClass(number)} ${frameResponsiveClass[number] ?? ""}`}
+        className={`${frameClass} w-full ${getFrameRadiusClass(number)} ${frameResponsiveClass[number] ?? ""} ${number === "(12)" ? "lg:bg-white" : ""}`}
         style={{
           border: number === "(12)" ? "1px solid #E0E0E0" : undefined,
           boxSizing: "border-box",
@@ -756,82 +764,58 @@ function ConceptsMobileLayout() {
 }
 
 function ConceptsDesktopLayout() {
+  const card = (number: string, className?: string) => {
+    const concept =
+      primaryByNumber[number] ?? bentoByNumber[number] ?? moreByNumber[number];
+    return (
+      <ConceptCardWrapper
+        concept={concept}
+        mobileCentered={false}
+        className={className}
+      />
+    );
+  };
+
   return (
-    <div className="hidden lg:block">
-      <div className="grid grid-cols-3 items-start gap-6">
-        {[
-          primaryByNumber["(04)"],
-          primaryByNumber["(05)"],
-          primaryByNumber["(01)"],
-          primaryByNumber["(02)"],
-          primaryByNumber["(03)"],
-        ].map((concept) => (
-          <ConceptCardWrapper
-            key={concept.number}
-            concept={concept}
-            mobileCentered={false}
-            className={concept.number === "(05)" ? "col-span-2" : undefined}
-          />
-        ))}
+    <div className="hidden lg:flex lg:flex-col lg:gap-6">
+      {/* 2 мобильных экрана */}
+      <div className="grid grid-cols-2 items-start gap-6">
+        {card("(04)")}
+        {card("(01)")}
       </div>
 
-      <div className="mt-6 grid grid-cols-3 items-start gap-6">
-        <div className="col-span-2 flex min-w-0 flex-col gap-6">
-          <div className="grid grid-cols-2 gap-6">
-            <ConceptCardWrapper
-              concept={bentoByNumber["(06)"]}
-              mobileCentered={false}
-            />
-            <ConceptCardWrapper
-              concept={bentoByNumber["(07)"]}
-              mobileCentered={false}
-            />
-          </div>
-          <ConceptCardWrapper
-            concept={bentoByNumber["(08)"]}
-            mobileCentered={false}
-            style={{ marginTop: -1 }}
-          />
-        </div>
-        <ConceptCardWrapper
-          concept={bentoByNumber["(09)"]}
-          mobileCentered={false}
-          className="self-start"
-        />
+      {/* Десктоп на всю ширину */}
+      {card("(05)")}
+
+      <div className="grid grid-cols-2 items-start gap-6">
+        {card("(02)")}
+        {card("(03)")}
       </div>
 
-      <div className="mt-6 grid grid-cols-3 items-start gap-6">
+      {/* Мобилка + два квадрата столбиком */}
+      <div className="grid grid-cols-2 items-start gap-6">
+        {card("(09)")}
         <div className="flex min-w-0 flex-col gap-6">
-          <ConceptCardWrapper
-            concept={moreByNumber["(10)"]}
-            mobileCentered={false}
-          />
-          <ConceptCardWrapper
-            concept={moreByNumber["(11)"]}
-            mobileCentered={false}
-            className="self-start"
-          />
-        </div>
-        <div className="col-span-2 flex min-w-0 flex-col gap-6">
-          <div className="grid grid-cols-2 gap-6">
-            <ConceptCardWrapper
-              concept={moreByNumber["(13)"]}
-              mobileCentered={false}
-              className="self-start"
-            />
-            <ConceptCardWrapper
-              concept={moreByNumber["(12)"]}
-              mobileCentered={false}
-              className="self-start"
-            />
-          </div>
-          <ConceptCardWrapper
-            concept={moreByNumber["(14)"]}
-            mobileCentered={false}
-            className="self-start"
-          />
+          {card("(06)")}
+          {card("(07)")}
         </div>
       </div>
+
+      <div className="grid grid-cols-2 items-start gap-6">
+        {card("(08)")}
+        {card("(13)")}
+      </div>
+
+      {/* Два квадрата столбиком + мобилка */}
+      <div className="grid grid-cols-2 items-start gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
+          {card("(11)")}
+          {card("(12)")}
+        </div>
+        {card("(10)")}
+      </div>
+
+      {card("(14)")}
     </div>
   );
 }
