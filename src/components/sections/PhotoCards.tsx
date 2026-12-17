@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { Caveat } from "next/font/google";
 import BounceCards from "@/components/BounceCards";
 
@@ -25,6 +26,9 @@ const CAPTION_H = 20;
  * На очень высоких экранах (карточки упёрлись в MAX_CARD) фото стоят сразу под «Карьерой», остаток места уходит вниз.
  */
 export function PhotoCards() {
+  // Фото начинают грузиться сразу с HTML, чтобы карточки появились без задержки
+  PHOTOS.forEach((src) => preload(src, { as: "image" }));
+
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
 
@@ -66,7 +70,7 @@ export function PhotoCards() {
             cardSize={Math.round(card)}
             spread={Math.round(spread)}
             rotation={8}
-            animationDelay={0.6}
+            animationDelay={0}
             borderWidth={4}
             radius={16}
             pushDistance={Math.round(Math.max(spread * 0.8, card * 0.18))}
