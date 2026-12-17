@@ -39,6 +39,8 @@ export function TopNavbar() {
   const playClick = useButtonClickSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
+  if (pathname === "/cv") return null;
+
   const homeLink = { href: isProjectPage ? "/" : "/#projects", label: isProjectPage ? "главная" : "кейсы" };
 
   return (

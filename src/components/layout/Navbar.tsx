@@ -44,7 +44,8 @@ export function Navbar() {
   const playClick = useButtonClickSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
-  const [copied, setCopied] = useState(false);
+  const isCvPage = pathname === "/cv";
+  const [toast, setToast] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const onPointerDown = (event: React.PointerEvent) => {
@@ -52,12 +53,84 @@ export function Navbar() {
     playClick();
   };
 
+  const showToast = (text: string) => {
+    setToast(text);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setToast(null), 2000);
+  };
+
   const copyEmail = async () => {
     await copyToClipboard(EMAIL);
-    setCopied(true);
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    showToast("Почта скопирована");
   };
+
+  /** На телефоне — системное меню «Поделиться», на десктопе — копируем ссылку */
+  const shareCv = async () => {
+    const url = `${window.location.origin}/cv`;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: "Александра Антонюк — CV", url });
+      } catch {}
+      return;
+    }
+    await copyToClipboard(url);
+    showToast("Ссылка скопирована");
+  };
+
+  const toastEl = (
+    <div
+      aria-live="polite"
+      className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
+        toast ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      }`}
+    >
+      <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
+        {toast ?? "\u00a0"}
+      </div>
+    </div>
+  );
+
+  if (isCvPage) {
+    return (
+      <>
+        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
+          {/* «главная» отделена большим отступом, как на кейсах: она ведёт на другой экран */}
+          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-[46px] sm:p-3">
+            <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
+              главная
+            </Link>
+            <div className="flex items-center gap-0.5">
+              <button
+                type="button"
+                aria-label="Поделиться ссылкой"
+                className={`${buttonBase} nav-hover w-12 shrink-0 bg-gray-pill text-black active:bg-[#E8E8E8] sm:w-16`}
+                onPointerDown={onPointerDown}
+                onClick={() => void shareCv()}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+              </button>
+              <a
+                href="/resume.pdf"
+                download="Антонюк Александра — CV.pdf"
+                className={`${cvButtonClass} gap-2`}
+                onPointerDown={onPointerDown}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+                  <path d="M12 4v11" />
+                  <path d="M8 11l4 4 4-4" />
+                  <path d="M5 19h14" />
+                </svg>
+                PDF
+              </a>
+            </div>
+          </nav>
+        </div>
+        {toastEl}
+      </>
+    );
+  }
 
   return (
     <>
@@ -103,16 +176,7 @@ export function Navbar() {
         </nav>
       </div>
 
-      <div
-        aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
-          copied ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
-      >
-        <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
-          Почта скопирована
-        </div>
-      </div>
+      {toastEl}
     </>
   );
 }
