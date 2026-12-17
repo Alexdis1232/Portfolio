@@ -106,7 +106,7 @@ function getFrameRadiusClass(number: string) {
   return number === "(08)"
     ? "rounded-[26px] lg:rounded-[35px]"
     : squareCards.has(number)
-      ? "rounded-[28px] lg:rounded-[40px]"
+      ? "rounded-[28px] lg:rounded-[52px]"
       : "rounded-[26px] lg:rounded-[40px]";
 }
 
@@ -154,9 +154,9 @@ const lgSquare = "lg:w-full lg:h-auto lg:aspect-square";
 /**
  * Ряд «мобилка + два квадрата столбиком»: колонка с квадратами уже,
  * чтобы квадраты были квадратными, а пара по высоте равнялась мобилке.
- * Сторона квадрата = (высота мобилки − подпись и отступ ≈ 86px) / 2.
+ * Сторона квадрата = (высота мобилки − подпись и отступ ≈ 94px) / 2.
  */
-const SCREEN_COL = "calc((100% - 24px + 43px) / (1 + 488 / 281 / 2))";
+const SCREEN_COL = "calc((100% - 24px + 47px) / (1 + 488 / 281 / 2))";
 const screenLeftGrid = { gridTemplateColumns: `${SCREEN_COL} 1fr` };
 const screenRightGrid = { gridTemplateColumns: `1fr ${SCREEN_COL}` };
 
@@ -324,12 +324,12 @@ const displayNumberMap: Record<string, string> = {
   "(09)": "(06)",
   "(06)": "(07)",
   "(07)": "(08)",
-  "(13)": "(09)",
-  "(11)": "(10)",
-  "(12)": "(11)",
-  "(10)": "(12)",
-  "(14)": "(13)",
-  "(08)": "(14)",
+  "(11)": "(09)",
+  "(12)": "(10)",
+  "(10)": "(11)",
+  "(08)": "(12)",
+  "(13)": "(13)",
+  "(14)": "(14)",
 }
 
 function ConceptFrame({
@@ -609,7 +609,7 @@ function ConceptCardMedia({ concept }: { concept: ConceptCard }) {
 function ConceptCardItem({ concept }: { concept: ConceptCard }) {
   const squareCards = new Set(["(06)", "(07)", "(11)", "(12)", "(13)"]);
   const cardRadiusClass = squareCards.has(concept.number)
-    ? "rounded-[28px] lg:rounded-[40px]"
+    ? "rounded-[28px] lg:rounded-[52px]"
     : concept.number === "(08)"
       ? "rounded-[26px] lg:rounded-[35px]"
       : "rounded-[26px] lg:rounded-[40px]";
@@ -662,8 +662,7 @@ function ConceptCardItem({ concept }: { concept: ConceptCard }) {
         <ConceptCardMedia concept={concept} />
       </motion.div>
       <div
-        className="flex shrink-0 items-baseline justify-between gap-4"
-        style={{ marginTop: "12px" }}
+        className="mt-3 flex shrink-0 items-baseline justify-between gap-4 lg:mt-5"
       >
         <div
           style={{
@@ -760,12 +759,6 @@ function ConceptsMobileLayout() {
           style={{ marginTop: "calc((100vw - 2rem) * -0.39)" }}
         />
 
-        {/* 6 ряд: Bank for business (14) на всю ширину */}
-        <ConceptCardWrapper
-          concept={moreByNumber["(14)"]}
-          className="col-span-2 w-full"
-          mobileCentered={false}
-        />
 
         {/* Остальные мобильные можно добавить ниже при необходимости */}
       </div>
@@ -811,9 +804,6 @@ function ConceptsDesktopLayout() {
         </div>
       </div>
 
-      <div className="grid items-start gap-6" style={screenLeftGrid}>
-        <div className="col-start-2">{card("(13)")}</div>
-      </div>
 
       {/* Два квадрата столбиком + мобилка */}
       <div className="grid items-start gap-6" style={screenRightGrid}>
@@ -824,7 +814,6 @@ function ConceptsDesktopLayout() {
         {card("(10)")}
       </div>
 
-      {card("(14)")}
     </div>
   );
 }
