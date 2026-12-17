@@ -44,7 +44,8 @@ export function Navbar() {
   const playClick = useButtonClickSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
-  const [copied, setCopied] = useState(false);
+  const isCvPage = pathname === "/cv";
+  const [toast, setToast] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const onPointerDown = (event: React.PointerEvent) => {
@@ -52,12 +53,73 @@ export function Navbar() {
     playClick();
   };
 
+  const showToast = (text: string) => {
+    setToast(text);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setToast(null), 2000);
+  };
+
   const copyEmail = async () => {
     await copyToClipboard(EMAIL);
-    setCopied(true);
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 2000);
+    showToast("Почта скопирована");
   };
+
+  /** На телефоне — системное меню «Поделиться», на десктопе — копируем ссылку */
+  const shareCv = async () => {
+    const url = `${window.location.origin}/cv`;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: "Александра Антонюк — CV", url });
+      } catch {}
+      return;
+    }
+    await copyToClipboard(url);
+    showToast("Ссылка скопирована");
+  };
+
+  const toastEl = (
+    <div
+      aria-live="polite"
+      className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
+        toast ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      }`}
+    >
+      <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
+        {toast ?? "\u00a0"}
+      </div>
+    </div>
+  );
+
+  if (isCvPage) {
+    return (
+      <>
+        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
+          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-1.5 p-1.5 sm:gap-3 sm:p-3">
+            <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
+              главная
+            </Link>
+            <button
+              type="button"
+              className={navButtonClass}
+              onPointerDown={onPointerDown}
+              onClick={() => void shareCv()}
+            >
+              поделиться
+            </button>
+            <a
+              href="/resume.pdf"
+              download="Антонюк Александра — CV.pdf"
+              className={cvButtonClass}
+              onPointerDown={onPointerDown}
+            >
+              PDF
+            </a>
+          </nav>
+        </div>
+        {toastEl}
+      </>
+    );
+  }
 
   return (
     <>
@@ -103,16 +165,7 @@ export function Navbar() {
         </nav>
       </div>
 
-      <div
-        aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-24 z-[1200] flex justify-center px-4 transition-all duration-300 sm:bottom-32 ${
-          copied ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
-      >
-        <div className="rounded-full bg-[#0F0F0F] px-5 py-3 text-[14px] text-white shadow-lg">
-          Почта скопирована
-        </div>
-      </div>
+      {toastEl}
     </>
   );
 }
