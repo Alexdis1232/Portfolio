@@ -6,52 +6,44 @@ import BounceCards from "@/components/BounceCards";
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
 const PHOTOS = [5, 10, 7, 9, 8].map((n) => `/photos/photo-${n}.jpg`);
 
-const MAX_CARD = 116;
-const MIN_CARD = 64;
+const CARD = 220;
+/** Запас по краям, чтобы наклонённые крайние карточки не вылезали за ширину колонки */
+const EDGE = 24;
 
 /**
- * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
- * Размер карточек считается от ширины колонки; блок прижат к низу колонки.
+ * Bounce Cards (React Bits) в самом верху правой колонки главной, на всю её ширину, только десктоп.
+ * Шаг между карточками считается от ширины, чтобы веер занимал колонку целиком.
+ * Тени и сдвиг при наведении ничем не обрезаются.
  */
 export function PhotoCards() {
   const ref = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      const { width, height } = entry.contentRect;
-      setBox({ w: Math.round(width), h: Math.round(height) });
-    });
+    const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  // 5 карточек: ширина веера ≈ размер + 4 шага по половине размера; тени и сдвиг при наведении могут выходить за колонку
-  const card = box
-    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.w / (1 + 4 * 0.5 + 0.1)))
-    : 0;
+  const spread = width ? Math.round((width - CARD - EDGE * 2) / (PHOTOS.length - 1)) : 0;
 
   return (
-    <div
-      ref={ref}
-      className="hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
-      style={{ minHeight: card ? Math.round(card) + 56 : 150 }}
-    >
-      {box && card > 0 && (
+    <div ref={ref} className="hidden lg:mb-10 lg:mt-6 lg:block" style={{ height: CARD + 60 }}>
+      {width > 0 && (
         <BounceCards
           images={PHOTOS}
-          containerWidth={box.w}
-          containerHeight={Math.round(card) + 56}
-          cardSize={Math.round(card)}
-          spread={Math.round(card * 0.5)}
+          containerWidth={width}
+          containerHeight={CARD + 60}
+          cardSize={CARD}
+          spread={spread}
           rotation={8}
-          animationDelay={0.6}
-          borderWidth={4}
-          radius={16}
-          pushDistance={Math.round(card * 0.3)}
-          hoverScale={1.08}
+          animationDelay={0.4}
+          borderWidth={6}
+          radius={24}
+          pushDistance={30}
+          hoverScale={1.06}
         />
       )}
     </div>

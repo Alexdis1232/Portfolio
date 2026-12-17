@@ -68,18 +68,9 @@ body {
     max-width: 440px;
     height: 100vh;
     height: 100dvh;
-    /* Без обрезки: тени и края фото-карточек внизу могут выходить за колонку */
-    overflow: visible;
+    overflow-y: auto;
+    scrollbar-width: none;
     padding: 40px 0 88px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* На широком экране таббар по центру не заходит под левую колонку, фото можно опустить ниже */
-  @media (min-width: 1360px) {
-    .home-left {
-      padding-bottom: 28px;
-    }
   }
 
   .home-left::-webkit-scrollbar {
