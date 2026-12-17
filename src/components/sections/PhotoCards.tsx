@@ -6,7 +6,7 @@ import BounceCards from "@/components/BounceCards";
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
 const PHOTOS = [1, 5, 6, 7, 8].map((n) => `/photos/photo-${n}.jpg`);
 
-const MAX_CARD = 150;
+const MAX_CARD = 190;
 const MIN_CARD = 64;
 
 /**
@@ -29,23 +29,23 @@ export function PhotoCards() {
     return () => ro.disconnect();
   }, []);
 
-  // 5 карточек: ширина веера ≈ размер + 4 шага по 0.62 размера, плюс запас на наклон
+  // 5 карточек: ширина веера ≈ размер + 4 шага по половине размера; тени и сдвиг при наведении могут выходить за колонку
   const card = box
-    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.h - 24, (box.w - 24) / (1 + 4 * 0.62)))
+    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.h - 56, box.w / (1 + 4 * 0.5 + 0.1)))
     : 0;
 
   return (
     <div
       ref={ref}
-      className="hidden lg:flex lg:min-h-[88px] lg:flex-1 lg:items-center lg:justify-center"
+      className="hidden lg:flex lg:min-h-[88px] lg:flex-1 lg:items-end lg:justify-center"
     >
       {box && card > 0 && (
         <BounceCards
           images={PHOTOS}
           containerWidth={box.w}
-          containerHeight={Math.min(box.h, card + 40)}
+          containerHeight={Math.min(box.h, card + 56)}
           cardSize={Math.round(card)}
-          spread={Math.round(card * 0.62)}
+          spread={Math.round(card * 0.5)}
           rotation={8}
           animationDelay={0.6}
           borderWidth={4}

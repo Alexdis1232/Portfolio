@@ -48,7 +48,7 @@ function CompanyLogo({ src, alt }: { src: string; alt: string }) {
 
 export function Career() {
   return (
-    <section id="info" className="pb-0 pt-[40px] sm:pt-[80px] lg:pt-9">
+    <section id="info" className="pb-0 pt-[40px] sm:pt-[80px] lg:pt-6">
       <LoadFadeIn>
         <p className="mb-[10px] text-sm text-[#A8A8A8]">Карьера</p>
         <div className="mb-10 h-px w-full bg-[#C7C7C7] lg:mb-4" />
@@ -57,7 +57,7 @@ export function Career() {
       <div className="flex flex-col gap-0">
         {careerData.map((entry) => (
           <ScrollReveal key={entry.company} className="w-full">
-            <div className="grid h-[76px] lg:h-[clamp(64px,calc(15.15vh-52px),84px)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-[13px] sm:gap-6">
+            <div className="grid h-[76px] lg:h-[60px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-[13px] sm:gap-6">
               <div className="flex items-center gap-4">
                 <CompanyLogo src={entry.logo} alt={entry.company} />
                 <div className="min-w-0">
