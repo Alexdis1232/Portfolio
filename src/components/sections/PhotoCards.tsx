@@ -4,15 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import BounceCards from "@/components/BounceCards";
 
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
-const PHOTOS = [
-  "/photos/photo-1.jpg",
-  "/photos/photo-2.jpg",
-  "/photos/photo-3.jpg",
-  "/photos/photo-4.jpg",
-  "/photos/photo-5.jpg",
-];
+const PHOTOS = Array.from({ length: 10 }, (_, i) => `/photos/photo-${i + 1}.jpg`);
 
-const HEIGHT = 360;
+const HEIGHT = 320;
 
 /**
  * Bounce Cards (React Bits) в самом низу правой колонки главной, только десктоп.
@@ -49,12 +43,13 @@ export function PhotoCards() {
           images={PHOTOS}
           containerWidth={890}
           containerHeight={HEIGHT}
-          cardSize={220}
-          spread={150}
+          cardSize={170}
+          spread={70}
           rotation={10}
           animationDelay={0.2}
           borderWidth={6}
           radius={24}
+          pushDistance={45}
         />
       )}
     </div>
