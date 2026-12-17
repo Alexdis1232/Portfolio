@@ -10,8 +10,8 @@ const MAX_CARD = 190;
 const MIN_CARD = 64;
 
 /**
- * Bounce Cards (React Bits) в самом низу левой колонки главной, только десктоп.
- * Блок занимает всё место под «Карьерой», размер карточек подстраивается под него,
+ * Bounce Cards (React Bits) в левой колонке главной, между текстом и «Карьерой», только десктоп.
+ * Блок занимает всё свободное место между ними, размер карточек подстраивается под него,
  * чтобы левая колонка по-прежнему влезала в экран без скролла.
  */
 export function PhotoCards() {
@@ -37,7 +37,7 @@ export function PhotoCards() {
   return (
     <div
       ref={ref}
-      className="hidden lg:flex lg:min-h-[88px] lg:flex-1 lg:items-end lg:justify-center"
+      className="hidden lg:flex lg:min-h-[88px] lg:flex-1 lg:items-center lg:justify-center"
     >
       {box && card > 0 && (
         <BounceCards
