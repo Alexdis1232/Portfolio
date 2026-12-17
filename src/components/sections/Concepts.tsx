@@ -322,13 +322,13 @@ const displayNumberMap: Record<string, string> = {
   "(02)": "(04)",
   "(03)": "(05)",
   "(09)": "(06)",
-  "(06)": "(07)",
   "(07)": "(08)",
   "(11)": "(09)",
   "(12)": "(10)",
   "(10)": "(11)",
   "(08)": "(12)",
-  "(13)": "(13)",
+  "(13)": "(07)",
+  "(06)": "(13)",
   "(14)": "(14)",
 }
 
@@ -735,9 +735,9 @@ function ConceptsMobileLayout() {
       />
 
       <div className="grid w-full grid-cols-2 items-start gap-4">
-        {/* 2 ряд: Quick Trip (04) 161×294 + Quran book (06) 161×161 */}
+        {/* 2 ряд: Quick Trip (04) 161×294 + Voice assistant (13) 161×161 */}
         <ConceptCardWrapper concept={primaryByNumber["(04)"]} mobileCentered={false} />
-        <ConceptCardWrapper concept={bentoByNumber["(06)"]} mobileCentered={false} />
+        <ConceptCardWrapper concept={moreByNumber["(13)"]} mobileCentered={false} />
 
         {/* 3 ряд: Heart (07) под Quick Trip + Language Coach (09) высокая */}
         <ConceptCardWrapper concept={bentoByNumber["(07)"]} mobileCentered={false} />
@@ -799,7 +799,7 @@ function ConceptsDesktopLayout() {
       <div className="grid items-start gap-6" style={screenLeftGrid}>
         {card("(09)")}
         <div className="flex min-w-0 flex-col gap-6">
-          {card("(06)")}
+          {card("(13)")}
           {card("(07)")}
         </div>
       </div>
