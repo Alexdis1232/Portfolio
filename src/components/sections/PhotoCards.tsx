@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import BounceCards from "@/components/BounceCards";
 
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
-const PHOTOS = Array.from({ length: 10 }, (_, i) => `/photos/photo-${i + 1}.jpg`);
+const PHOTOS = [1, 5, 6, 7, 8].map((n) => `/photos/photo-${n}.jpg`);
 
 const HEIGHT = 320;
 
@@ -43,13 +43,13 @@ export function PhotoCards() {
           images={PHOTOS}
           containerWidth={890}
           containerHeight={HEIGHT}
-          cardSize={170}
-          spread={70}
+          cardSize={210}
+          spread={140}
           rotation={10}
           animationDelay={0.2}
           borderWidth={6}
           radius={24}
-          pushDistance={45}
+          pushDistance={70}
         />
       )}
     </div>
