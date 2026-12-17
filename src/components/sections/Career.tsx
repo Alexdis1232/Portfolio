@@ -57,7 +57,7 @@ export function Career() {
       <div className="flex flex-col gap-0">
         {careerData.map((entry) => (
           <ScrollReveal key={entry.company} className="w-full">
-            <div className="grid h-[76px] lg:h-[clamp(56px,calc(12vh-30px),68px)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-[13px] sm:gap-6">
+            <div className="grid h-[76px] lg:h-[clamp(56px,calc(12vh-22px),78px)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-[13px] sm:gap-6">
               <div className="flex items-center gap-4">
                 <CompanyLogo src={entry.logo} alt={entry.company} />
                 <div className="min-w-0">

@@ -6,7 +6,7 @@ import BounceCards from "@/components/BounceCards";
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
 const PHOTOS = [5, 10, 9, 7, 8].map((n) => `/photos/photo-${n}.jpg`);
 
-const MAX_CARD = 190;
+const MAX_CARD = 116;
 const MIN_CARD = 64;
 
 /**
