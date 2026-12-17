@@ -1,13 +1,15 @@
 const CLICK_SOUND_URL = "/click.wav";
 const CLICK_VOLUME = 0.65;
 /** Стеклянный «тук» для кнопок навигации (таббар и верхнее меню на мобилке) */
-export const NAV_SOUND_URL = "/tab-glass.wav";
+export const NAV_SOUND_URL = "/sounds/nav-glass-knock.wav";
 const NAV_VOLUME = 0.5;
 
 let audioContext: AudioContext | null = null;
 let clickAudio: HTMLAudioElement | null = null;
 let navBuffer: AudioBuffer | null = null;
-let navLoading: Promise<void> | null = null;
+let navBytes: Promise<ArrayBuffer | null> | null = null;
+let navDecoding: Promise<void> | null = null;
+let navFallback: HTMLAudioElement | null = null;
 let unlocked = false;
 
 function getAudioContext() {
@@ -38,22 +40,35 @@ function getClickAudio() {
 }
 
 /**
- * Звук навигации заранее скачивается и декодируется в Web Audio буфер,
- * поэтому играет сразу с первого нажатия, без задержки HTMLAudioElement.
+ * Звук навигации: файл скачивается сразу при открытии страницы,
+ * а при первом касании страницы (ещё до отпускания кнопки) декодируется в Web Audio буфер.
+ * Так звук играет без задержки уже с первого нажатия.
  */
 export function preloadNavSound() {
-  if (typeof window === "undefined" || navBuffer || navLoading) return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  navLoading = fetch(NAV_SOUND_URL)
-    .then((res) => res.arrayBuffer())
-    .then((data) => ctx.decodeAudioData(data))
-    .then((buffer) => {
-      navBuffer = buffer;
-    })
-    .catch(() => {
-      navLoading = null;
-    });
+  if (typeof window === "undefined" || navBytes) return;
+  navBytes = fetch(NAV_SOUND_URL, { cache: "force-cache" })
+    .then((res) => (res.ok ? res.arrayBuffer() : null))
+    .catch(() => null);
+  if (!navFallback) {
+    navFallback = new Audio(NAV_SOUND_URL);
+    navFallback.volume = NAV_VOLUME;
+    navFallback.preload = "auto";
+  }
+}
+
+function decodeNavSound(ctx: AudioContext) {
+  if (navBuffer || navDecoding) return navDecoding ?? Promise.resolve();
+  preloadNavSound();
+  navDecoding = (navBytes ?? Promise.resolve(null)).then(async (bytes) => {
+    if (!bytes) return;
+    try {
+      // slice: decodeAudioData забирает буфер себе, а он может понадобиться повторно
+      navBuffer = await ctx.decodeAudioData(bytes.slice(0));
+    } catch {
+      navDecoding = null;
+    }
+  });
+  return navDecoding;
 }
 
 export function isButtonSoundUnlocked() {
@@ -69,7 +84,7 @@ export function primeButtonClickSound() {
   }
 
   getClickAudio();
-  preloadNavSound();
+  if (ctx) void decodeNavSound(ctx);
 
   if (unlocked) return;
 
@@ -130,33 +145,32 @@ export function playButtonClickSound() {
   });
 }
 
+function startNavBuffer(ctx: AudioContext) {
+  if (!navBuffer) return false;
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+  gain.gain.value = NAV_VOLUME;
+  source.buffer = navBuffer;
+  source.connect(gain);
+  gain.connect(ctx.destination);
+  source.start();
+  unlocked = true;
+  return true;
+}
+
 export function playNavSound() {
   if (typeof window === "undefined") return;
 
   const ctx = getAudioContext();
-  if (!ctx) return;
+  if (ctx?.state === "suspended") void ctx.resume();
 
-  const play = () => {
-    if (!navBuffer) {
-      playSyntheticClick();
-      return;
-    }
-    const source = ctx.createBufferSource();
-    const gain = ctx.createGain();
-    gain.gain.value = NAV_VOLUME;
-    source.buffer = navBuffer;
-    source.connect(gain);
-    gain.connect(ctx.destination);
-    source.start();
-    unlocked = true;
-  };
+  if (ctx && startNavBuffer(ctx)) return;
 
-  if (ctx.state === "suspended") {
-    // Первое нажатие на странице: браузер разрешает звук только сейчас
-    void ctx.resume().then(play);
-  } else {
-    play();
+  // Буфер ещё не готов (самое первое касание): тот же звук через обычный <audio>
+  preloadNavSound();
+  if (navFallback) {
+    navFallback.currentTime = 0;
+    void navFallback.play().catch(() => {});
   }
-
-  if (!navBuffer) preloadNavSound();
+  if (ctx) void decodeNavSound(ctx);
 }
