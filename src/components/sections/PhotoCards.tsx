@@ -6,7 +6,7 @@ import BounceCards from "@/components/BounceCards";
 /** Фото лежат в public/photos/. Порядок в массиве = порядок карточек слева направо */
 const PHOTOS = [5, 10, 7, 9, 8].map((n) => `/photos/photo-${n}.jpg`);
 
-const MAX_CARD = 116;
+const MAX_CARD = 132;
 const MIN_CARD = 64;
 
 /**
@@ -28,16 +28,17 @@ export function PhotoCards() {
     return () => ro.disconnect();
   }, []);
 
+  // На низком экране карточки уменьшаются по высоте свободного места, чтобы колонка не скроллилась.
   // 5 карточек: ширина веера ≈ размер + 4 шага по половине размера; тени и сдвиг при наведении могут выходить за колонку
   const card = box
-    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.w / (1 + 4 * 0.5 + 0.1)))
+    ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.w / (1 + 4 * 0.5 + 0.1), box.h - 56))
     : 0;
 
   return (
     <div
       ref={ref}
       className="hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
-      style={{ minHeight: card ? Math.round(card) + 56 : 150 }}
+      style={{ minHeight: MIN_CARD + 56 }}
     >
       {box && card > 0 && (
         <BounceCards

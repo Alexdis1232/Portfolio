@@ -1,12 +1,13 @@
 const CLICK_SOUND_URL = "/click.wav";
 const CLICK_VOLUME = 0.65;
 /** Стеклянный «тук» для кнопок навигации (таббар и верхнее меню на мобилке) */
-export const NAV_SOUND_URL = "/tab-glass.mp3";
+export const NAV_SOUND_URL = "/tab-glass.wav";
 const NAV_VOLUME = 0.5;
 
 let audioContext: AudioContext | null = null;
 let clickAudio: HTMLAudioElement | null = null;
-let navAudio: HTMLAudioElement | null = null;
+let navBuffer: AudioBuffer | null = null;
+let navLoading: Promise<void> | null = null;
 let unlocked = false;
 
 function getAudioContext() {
@@ -36,15 +37,23 @@ function getClickAudio() {
   return clickAudio;
 }
 
-function getNavAudio() {
-  if (!navAudio) {
-    navAudio = new Audio(NAV_SOUND_URL);
-    navAudio.volume = NAV_VOLUME;
-    navAudio.preload = "auto";
-    navAudio.load();
-  }
-
-  return navAudio;
+/**
+ * Звук навигации заранее скачивается и декодируется в Web Audio буфер,
+ * поэтому играет сразу с первого нажатия, без задержки HTMLAudioElement.
+ */
+export function preloadNavSound() {
+  if (typeof window === "undefined" || navBuffer || navLoading) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  navLoading = fetch(NAV_SOUND_URL)
+    .then((res) => res.arrayBuffer())
+    .then((data) => ctx.decodeAudioData(data))
+    .then((buffer) => {
+      navBuffer = buffer;
+    })
+    .catch(() => {
+      navLoading = null;
+    });
 }
 
 export function isButtonSoundUnlocked() {
@@ -60,7 +69,7 @@ export function primeButtonClickSound() {
   }
 
   getClickAudio();
-  getNavAudio();
+  preloadNavSound();
 
   if (unlocked) return;
 
@@ -125,16 +134,29 @@ export function playNavSound() {
   if (typeof window === "undefined") return;
 
   const ctx = getAudioContext();
-  if (ctx?.state === "suspended") {
-    void ctx.resume();
+  if (!ctx) return;
+
+  const play = () => {
+    if (!navBuffer) {
+      playSyntheticClick();
+      return;
+    }
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    gain.gain.value = NAV_VOLUME;
+    source.buffer = navBuffer;
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.start();
+    unlocked = true;
+  };
+
+  if (ctx.state === "suspended") {
+    // Первое нажатие на странице: браузер разрешает звук только сейчас
+    void ctx.resume().then(play);
+  } else {
+    play();
   }
 
-  const audio = getNavAudio();
-  audio.currentTime = 0;
-
-  void audio.play().then(() => {
-    unlocked = true;
-  }).catch(() => {
-    playSyntheticClick();
-  });
+  if (!navBuffer) preloadNavSound();
 }
