@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { useButtonClickSound } from "@/hooks/useButtonClickSound";
+import { useNavSound } from "@/hooks/useButtonClickSound";
 
 const buttonBase =
   "press-bounce flex h-11 items-center justify-center rounded-full text-[14px] transition-colors duration-200 ease-in-out sm:h-14 sm:text-[16px]";
@@ -41,7 +41,7 @@ async function copyToClipboard(text: string) {
 
 /** Нижний таббар: контакты и CV (раньше были верхний навбар и подвал «Связаться со мной») */
 export function Navbar() {
-  const playClick = useButtonClickSound();
+  const playClick = useNavSound();
   const pathname = usePathname();
   const isProjectPage = pathname.startsWith("/projects/");
   const isCvPage = pathname === "/cv";

@@ -1,8 +1,12 @@
 const CLICK_SOUND_URL = "/click.wav";
 const CLICK_VOLUME = 0.65;
+/** Стеклянный «тук» для кнопок навигации (таббар и верхнее меню на мобилке) */
+export const NAV_SOUND_URL = "/tab-glass.mp3";
+const NAV_VOLUME = 0.5;
 
 let audioContext: AudioContext | null = null;
 let clickAudio: HTMLAudioElement | null = null;
+let navAudio: HTMLAudioElement | null = null;
 let unlocked = false;
 
 function getAudioContext() {
@@ -32,6 +36,17 @@ function getClickAudio() {
   return clickAudio;
 }
 
+function getNavAudio() {
+  if (!navAudio) {
+    navAudio = new Audio(NAV_SOUND_URL);
+    navAudio.volume = NAV_VOLUME;
+    navAudio.preload = "auto";
+    navAudio.load();
+  }
+
+  return navAudio;
+}
+
 export function isButtonSoundUnlocked() {
   return unlocked;
 }
@@ -45,6 +60,7 @@ export function primeButtonClickSound() {
   }
 
   getClickAudio();
+  getNavAudio();
 
   if (unlocked) return;
 
@@ -96,6 +112,24 @@ export function playButtonClickSound() {
   }
 
   const audio = getClickAudio();
+  audio.currentTime = 0;
+
+  void audio.play().then(() => {
+    unlocked = true;
+  }).catch(() => {
+    playSyntheticClick();
+  });
+}
+
+export function playNavSound() {
+  if (typeof window === "undefined") return;
+
+  const ctx = getAudioContext();
+  if (ctx?.state === "suspended") {
+    void ctx.resume();
+  }
+
+  const audio = getNavAudio();
   audio.currentTime = 0;
 
   void audio.play().then(() => {

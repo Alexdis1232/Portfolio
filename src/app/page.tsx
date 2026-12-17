@@ -12,10 +12,10 @@ export default function Home() {
       <aside className="home-left">
         <Hero />
         <Career />
+        <PhotoCards />
       </aside>
 
       <HomeRightColumn>
-        <PhotoCards />
         <Projects />
         <Concepts />
         {/* На мобилке нет таббара, поэтому контакты остаются внизу страницы */}
