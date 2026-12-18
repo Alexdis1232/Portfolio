@@ -18,8 +18,9 @@ const MAX_CARD = 320;
 const MIN_CARD = 64;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
-/** Весь блок (фото + подпись) уменьшен до 0,8 от размера, рассчитанного по свободному месту */
-const SCALE = 0.8;
+/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,8; на ноутбуках размер прежний */
+const LARGE_SCALE = 0.8;
+const LARGE_SCREEN = "(min-width: 1800px)";
 
 /**
  * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
@@ -33,6 +34,16 @@ export function PhotoCards() {
 
   const ref = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  const [large, setLarge] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(LARGE_SCREEN);
+    const update = () => setLarge(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const SCALE = large ? LARGE_SCALE : 1;
 
   useEffect(() => {
     const el = ref.current;
@@ -84,7 +95,7 @@ export function PhotoCards() {
             hoverScale={1.08}
           />
           <span
-            className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[28px] leading-none text-neutral-700`}
+            className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[34px] leading-none text-neutral-700`}
           >
             hiking lover
           </span>
