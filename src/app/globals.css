@@ -298,4 +298,8 @@ h1.hero-title {
   .cv-hover:hover {
     background-color: #292929;
   }
+
+  .toggle-item-hover:hover {
+    background-color: #e8e8e8;
+  }
 }

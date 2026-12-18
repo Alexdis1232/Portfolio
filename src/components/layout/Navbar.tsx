@@ -5,12 +5,34 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useNavSound } from "@/hooks/useButtonClickSound";
 import { preloadNavSound } from "@/lib/buttonClickSound";
+import { RubberToggle } from "@/components/layout/RubberToggle";
+import { motion } from "framer-motion";
 
 const buttonBase =
   "press-bounce flex h-11 items-center justify-center rounded-full text-[14px] transition-colors duration-200 ease-in-out sm:h-14 sm:text-[16px]";
 
 const navButtonClass = `${buttonBase} nav-hover shrink-0 px-3.5 bg-gray-pill text-black active:bg-[#E8E8E8] sm:px-8`;
 const cvButtonClass = `${buttonBase} cv-hover shrink-0 px-5 text-white bg-black active:bg-[#292929] sm:px-9`;
+
+const homeIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 sm:h-[22px] sm:w-[22px]" aria-hidden>
+    <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
+  </svg>
+);
+
+/** Кнопки справа от тогла меняются вместе с разделом: проявляются, пока таббар меняет ширину */
+const groupMotion = {
+  layout: "position" as const,
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { type: "spring" as const, duration: 0.35, bounce: 0 },
+};
+
+/** Разделы, между которыми переключает тогл */
+const sections = [
+  { href: "/", label: "Главная", content: homeIcon, className: "w-12 sm:w-16" },
+  { href: "/cv", label: "CV", content: "CV", className: "w-12 sm:w-16" },
+];
 
 const EMAIL = "antonyuk10@gmail.com";
 
@@ -40,12 +62,11 @@ async function copyToClipboard(text: string) {
   }
 }
 
-/** Нижний таббар: контакты и CV (раньше были верхний навбар и подвал «Связаться со мной») */
+/** Нижний таббар: тогл «главная / CV» и контакты */
 export function Navbar() {
   const playClick = useNavSound();
   useEffect(() => preloadNavSound(), []);
   const pathname = usePathname();
-  const isProjectPage = pathname.startsWith("/projects/");
   const isCvPage = pathname === "/cv";
   const [toast, setToast] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -92,16 +113,27 @@ export function Navbar() {
     </div>
   );
 
-  if (isCvPage) {
-    return (
-      <>
-        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] flex justify-center px-4 sm:bottom-6">
-          {/* «главная» отделена большим отступом, как на кейсах: она ведёт на другой экран */}
-          <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-10 sm:p-2.5">
-            <Link href="/" className={navButtonClass} onPointerDown={onPointerDown}>
-              главная
-            </Link>
-            <div className="flex items-center gap-0.5">
+  return (
+    <>
+      {/* на телефоне таббар есть только на CV, на остальных страницах там верхний навбар */}
+      <div
+        className={`pointer-events-none fixed inset-x-0 bottom-4 z-[1200] justify-center px-4 sm:bottom-6 ${
+          isCvPage ? "flex" : "hidden lg:flex"
+        }`}
+      >
+        {/* тогл разделов отделён большим отступом от кнопок, которые никуда не переключают */}
+        {/* при смене раздела таббар плавно меняет ширину, тогл переезжает вместе с ним */}
+        <motion.nav
+          layout
+          transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+          style={{ borderRadius: 999 }}
+          className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-10 sm:p-2.5"
+        >
+          <motion.div layout="position" transition={{ type: "spring", duration: 0.35, bounce: 0 }}>
+            <RubberToggle items={sections} activeIndex={isCvPage ? 1 : 0} onPointerDown={onPointerDown} />
+          </motion.div>
+          {isCvPage ? (
+            <motion.div key="cv-actions" {...groupMotion} className="flex items-center gap-0.5">
               <button
                 type="button"
                 aria-label="Поделиться ссылкой"
@@ -126,29 +158,9 @@ export function Navbar() {
                 </svg>
                 PDF
               </a>
-            </div>
-          </nav>
-        </div>
-        {toastEl}
-      </>
-    );
-  }
-
-  return (
-    <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[1200] hidden justify-center px-4 sm:bottom-6 lg:flex">
-        {/* внутренние страницы и контакты разделены большим отступом, контакты сгруппированы */}
-        <nav className="navbar-glass tabbar-shadow pointer-events-auto flex items-center gap-3 p-1.5 sm:gap-10 sm:p-2.5">
-          {isProjectPage ? (
-            <Link
-              href="/"
-              className={navButtonClass}
-              onPointerDown={onPointerDown}
-            >
-              главная
-            </Link>
-          ) : null}
-          <div className="flex items-center gap-0.5">
+            </motion.div>
+          ) : (
+          <motion.div key="contacts" {...groupMotion} className="flex items-center gap-0.5">
             {contactLinks.map((item) => (
               <a
                 key={item.label}
@@ -167,15 +179,9 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-          </div>
-          <Link
-            href="/cv"
-            className={cvButtonClass}
-            onPointerDown={onPointerDown}
-          >
-            CV
-          </Link>
-        </nav>
+          </motion.div>
+          )}
+        </motion.nav>
       </div>
 
       {toastEl}
