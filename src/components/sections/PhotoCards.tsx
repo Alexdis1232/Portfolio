@@ -26,7 +26,7 @@ const LARGE_SCREEN = "(min-width: 1800px)";
  * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
  * Размер карточек растёт с высотой экрана: фото занимают всё свободное место под «Карьерой».
  * Чем больше карточки, тем сильнее они перекрываются, чтобы веер оставался шириной примерно с колонку.
- * На очень высоких экранах (карточки упёрлись в MAX_CARD) фото стоят сразу под «Карьерой», остаток места уходит вниз.
+ * Блок привязан к низу колонки: на высоких экранах лишнее место остаётся над фото.
  */
 export function PhotoCards() {
   // Фото начинают грузиться сразу с HTML, чтобы карточки появились без задержки
@@ -70,7 +70,7 @@ export function PhotoCards() {
   return (
     <div
       ref={ref}
-      className="hidden lg:flex lg:flex-1 lg:items-start lg:justify-center"
+      className="hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
       style={{ minHeight: MIN_CARD + 56 + CAPTION_H }}
     >
       {box && card > 0 && (
