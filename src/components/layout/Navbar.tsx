@@ -30,8 +30,8 @@ const groupMotion = {
 
 /** Разделы, между которыми переключает тогл */
 const sections = [
-  { href: "/", label: "Главная", content: homeIcon, className: "w-12 sm:w-16" },
-  { href: "/cv", label: "CV", content: "CV", className: "w-12 sm:w-16" },
+  { href: "/", label: "Главная", content: homeIcon, className: "w-12 sm:w-[72px]" },
+  { href: "/cv", label: "CV", content: "CV", className: "w-12 sm:w-[72px]" },
 ];
 
 const EMAIL = "antonyuk10@gmail.com";

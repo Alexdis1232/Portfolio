@@ -22,7 +22,7 @@ const SPRING_RELAX = { type: "spring", duration: 0.16, bounce: 0 } as const;
 const DILATE = 0.19;
 const HANDOFF = 0.105;
 const SQUASH = 3;
-const INSET = 4;
+const INSET = 0;
 
 type Item = {
   href: string;
@@ -38,7 +38,7 @@ type Props = {
 };
 
 const itemBase =
-  "relative flex h-9 items-center justify-center rounded-full text-[14px] sm:h-12 sm:text-[16px]";
+  "relative flex h-11 items-center justify-center rounded-full text-[14px] sm:h-14 sm:text-[16px]";
 
 export function RubberToggle({ items, activeIndex, onPointerDown }: Props) {
   const reduce = useReducedMotion();
@@ -152,7 +152,7 @@ export function RubberToggle({ items, activeIndex, onPointerDown }: Props) {
   return (
     <div
       ref={trackRef}
-      className="relative flex shrink-0 items-center rounded-full bg-gray-pill p-1"
+      className="relative flex shrink-0 items-center rounded-full"
     >
       {items.map((item, i) => (
         <Link
@@ -163,7 +163,7 @@ export function RubberToggle({ items, activeIndex, onPointerDown }: Props) {
           }}
           aria-label={item.label}
           aria-current={i === activeIndex ? "page" : undefined}
-          className={`${itemBase} ${item.className} toggle-item-hover text-black transition-colors duration-200`}
+          className={`${itemBase} ${item.className} text-black transition-colors duration-200`}
           onPointerDown={onPointerDown}
           onClick={() => goTo(i)}
         >
@@ -173,7 +173,7 @@ export function RubberToggle({ items, activeIndex, onPointerDown }: Props) {
       {/* чёрный бегунок: копия пунктов белым цветом, обрезанная по краям бегунка */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-1 flex items-center rounded-full bg-black text-white"
+        className="pointer-events-none absolute inset-0 flex items-center rounded-full bg-black text-white"
         style={{ clipPath, WebkitClipPath: clipPath }}
       >
         {items.map((item) => (
