@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef } from "react";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import { ScrollReveal, ScrollRevealH1 } from "@/components/ScrollReveal";
 import { useButtonClickSound } from "@/hooks/useButtonClickSound";
 import { useProjectHoverSound } from "@/hooks/useProjectHoverSound";
 import {
@@ -233,8 +233,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="w-full pb-0 pt-12 sm:pt-[82px] lg:pt-[14px]">
-
+    <section id="projects" className="w-full pb-0 pt-12 sm:pt-[82px] lg:pt-[34px]">
+      <ScrollRevealH1
+        className="mb-[28px] font-sexsmith text-[32px] font-normal text-[#0F0F0F] sm:mb-[52px] sm:text-[48px]"
+        style={{ fontFamily: "'Sexsmith', serif" }}
+      >
+        Кейсы
+      </ScrollRevealH1>
       <div className="flex w-full flex-col gap-0">
         {projects.map((project, index) => (
           <ScrollReveal key={project.number} className="w-full">
