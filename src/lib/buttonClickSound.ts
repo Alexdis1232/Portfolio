@@ -3,9 +3,6 @@ const CLICK_VOLUME = 0.65;
 /** Стеклянный «тук» для кнопок навигации (таббар и верхнее меню на мобилке) */
 export const NAV_SOUND_URL = "/sounds/nav-glass-knock.wav";
 const NAV_VOLUME = 0.5;
-/** Шорох карты при наведении на фото-карточки на главной */
-const CARD_SOUND_URL = "/sounds/card-flick.wav";
-const CARD_VOLUME = 0.35;
 
 let audioContext: AudioContext | null = null;
 let clickAudio: HTMLAudioElement | null = null;
@@ -14,10 +11,6 @@ let navBytes: Promise<ArrayBuffer | null> | null = null;
 let navDecoding: Promise<void> | null = null;
 let navFallback: HTMLAudioElement | null = null;
 let unlocked = false;
-let cardBuffer: AudioBuffer | null = null;
-let cardBytes: Promise<ArrayBuffer | null> | null = null;
-let cardDecoding: Promise<void> | null = null;
-let lastCardSound = 0;
 
 function getAudioContext() {
   if (typeof window === "undefined") return null;
@@ -92,7 +85,6 @@ export function primeButtonClickSound() {
 
   getClickAudio();
   if (ctx) void decodeNavSound(ctx);
-  if (ctx) void decodeCardSound(ctx);
 
   if (unlocked) return;
 
@@ -181,57 +173,4 @@ export function playNavSound() {
     void navFallback.play().catch(() => {});
   }
   if (ctx) void decodeNavSound(ctx);
-}
-
-/** Файл звука карточек скачивается сразу при показе блока с фото */
-export function preloadCardSound() {
-  if (typeof window === "undefined" || cardBytes) return;
-  cardBytes = fetch(CARD_SOUND_URL, { cache: "force-cache" })
-    .then((res) => (res.ok ? res.arrayBuffer() : null))
-    .catch(() => null);
-}
-
-function decodeCardSound(ctx: AudioContext) {
-  if (cardBuffer || cardDecoding) return cardDecoding ?? Promise.resolve();
-  preloadCardSound();
-  cardDecoding = (cardBytes ?? Promise.resolve(null)).then(async (bytes) => {
-    if (!bytes) return;
-    try {
-      cardBuffer = await ctx.decodeAudioData(bytes.slice(0));
-    } catch {
-      cardDecoding = null;
-    }
-  });
-  return cardDecoding;
-}
-
-/**
- * Звук «перелистывания карты» при наведении на фото.
- * Браузеры разрешают звук только после первого клика/касания страницы, поэтому до него наведение беззвучно.
- * Каждый раз чуть меняется высота, чтобы звук не повторялся одинаково; не чаще раза в 60 мс.
- */
-export function playCardSound() {
-  if (typeof window === "undefined") return;
-  const ctx = getAudioContext();
-  if (!ctx) return;
-  if (ctx.state === "suspended") {
-    void ctx.resume().catch(() => {});
-    void decodeCardSound(ctx);
-    return;
-  }
-  if (!cardBuffer) {
-    void decodeCardSound(ctx);
-    return;
-  }
-  const now = performance.now();
-  if (now - lastCardSound < 60) return;
-  lastCardSound = now;
-  const source = ctx.createBufferSource();
-  const gain = ctx.createGain();
-  gain.gain.value = CARD_VOLUME;
-  source.buffer = cardBuffer;
-  source.playbackRate.value = 0.9 + Math.random() * 0.25;
-  source.connect(gain);
-  gain.connect(ctx.destination);
-  source.start();
 }
