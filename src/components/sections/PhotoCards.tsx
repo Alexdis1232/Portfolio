@@ -18,8 +18,10 @@ const MAX_CARD = 320;
 const MIN_CARD = 64;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
-/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,8; на ноутбуках размер прежний */
-const LARGE_SCALE = 0.8;
+/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки 0,64 от рассчитанного размера */
+const LARGE_SCALE = 0.64;
+/** На ноутбуках (окно уже LARGE_SCREEN) карточки 0,8 от рассчитанного размера */
+const BASE_SCALE = 0.8;
 const LARGE_SCREEN = "(min-width: 1800px)";
 
 /**
@@ -43,7 +45,7 @@ export function PhotoCards() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-  const SCALE = large ? LARGE_SCALE : 1;
+  const SCALE = large ? LARGE_SCALE : BASE_SCALE;
 
   useEffect(() => {
     const el = ref.current;
