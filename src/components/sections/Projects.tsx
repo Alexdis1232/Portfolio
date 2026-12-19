@@ -236,7 +236,7 @@ export function Projects() {
     <section id="projects" className="w-full pb-0 pt-12 sm:pt-[82px] lg:pt-[34px]">
       {/* У карточек кейсов свой отступ сверху (py), поэтому mb меньше, чем у «Концептов»: видимый зазор тот же */}
       <ScrollRevealH1
-        className="mb-[10px] font-sexsmith text-[32px] font-normal text-[#0F0F0F] sm:mb-[34px] sm:text-[48px] lg:mb-[22px]"
+        className="mb-[1px] font-sexsmith text-[32px] font-normal text-[#0F0F0F] sm:mb-[21px] sm:text-[48px] lg:mb-[10px]"
         style={{ fontFamily: "'Sexsmith', serif" }}
       >
         Кейсы
