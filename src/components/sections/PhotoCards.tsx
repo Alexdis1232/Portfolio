@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { Caveat } from "next/font/google";
 import BounceCards from "@/components/BounceCards";
+import { playCardSound, preloadCardSound } from "@/lib/buttonClickSound";
 
 const handwritten = Caveat({
   subsets: ["latin"],
@@ -44,6 +45,8 @@ export function PhotoCards() {
     return () => mq.removeEventListener("change", update);
   }, []);
   const SCALE = large ? LARGE_SCALE : 1;
+
+  useEffect(() => preloadCardSound(), []);
 
   useEffect(() => {
     const el = ref.current;
@@ -93,6 +96,7 @@ export function PhotoCards() {
             radius={16}
             pushDistance={Math.round(Math.max(spread * 0.8, card * 0.18))}
             hoverScale={1.08}
+            onCardHover={playCardSound}
           />
           <span
             className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[34px] leading-none text-neutral-700`}

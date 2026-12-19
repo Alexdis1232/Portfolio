@@ -26,6 +26,8 @@ export type BounceCardsProps = {
   shadow?: boolean;
   transformStyles?: string[];
   onCardClick?: (index: number) => void;
+  /** Вызывается, когда курсор переходит на другую карточку */
+  onCardHover?: (index: number) => void;
 };
 
 type Slot = { x: number; y: number; rotate: number };
@@ -88,7 +90,8 @@ export default function BounceCards({
   radius = 25,
   shadow = true,
   transformStyles,
-  onCardClick
+  onCardClick,
+  onCardHover
 }: BounceCardsProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -122,6 +125,8 @@ export default function BounceCards({
   settingsRef.current = settings;
   const clickRef = useRef(onCardClick);
   clickRef.current = onCardClick;
+  const hoverRef = useRef(onCardHover);
+  hoverRef.current = onCardHover;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -272,6 +277,7 @@ export default function BounceCards({
       const next = pick(event);
       if (next !== state.hovered) {
         state.hovered = next;
+        if (next >= 0) hoverRef.current?.(next);
         wake();
       }
     };
