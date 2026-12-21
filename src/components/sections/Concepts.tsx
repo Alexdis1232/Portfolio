@@ -175,6 +175,7 @@ const frameResponsiveClass: Record<string, string> = {
   "(12)": `${mobileSquare} ${lgSquare}`,
   "(13)": `${mobileSquare} ${lgSquare}`,
   "(14)": `${mobileWide} ${lgWide}`,
+  "(15)": `${mobileWide} ${lgWide}`,
 };
 
 const bentoFrameSize: Record<string, { width: number | string; height: number }> = {
@@ -196,6 +197,7 @@ type ConceptCard = {
 };
 
 const primaryConcepts: ConceptCard[] = [
+  { image: "/wishlist.png", title: "Wishlist", number: "(15)", subtitle: "Screen" },
   { image: "/01.png", title: "AI Outfits", number: "(01)", subtitle: "Screen" },
   {
     image: "/02.png",
@@ -316,20 +318,21 @@ const moreMediaClass: Record<string, string> = {
 };
 
 const displayNumberMap: Record<string, string> = {
-  "(04)": "(01)",
-  "(01)": "(02)",
-  "(05)": "(03)",
-  "(02)": "(04)",
-  "(03)": "(05)",
-  "(09)": "(06)",
-  "(07)": "(08)",
-  "(11)": "(09)",
-  "(12)": "(10)",
-  "(10)": "(11)",
-  "(08)": "(12)",
-  "(13)": "(07)",
-  "(06)": "(13)",
-  "(14)": "(14)",
+  "(15)": "(01)",
+  "(04)": "(02)",
+  "(01)": "(03)",
+  "(05)": "(04)",
+  "(02)": "(05)",
+  "(03)": "(06)",
+  "(09)": "(07)",
+  "(07)": "(09)",
+  "(11)": "(10)",
+  "(12)": "(11)",
+  "(10)": "(12)",
+  "(08)": "(13)",
+  "(13)": "(08)",
+  "(06)": "(14)",
+  "(14)": "(15)",
 }
 
 function ConceptFrame({
@@ -579,7 +582,8 @@ function ConceptCardMedia({ concept }: { concept: ConceptCard }) {
     concept.number === "(02)" ||
     concept.number === "(03)" ||
     concept.number === "(04)" ||
-    concept.number === "(05)";
+    concept.number === "(05)" ||
+    concept.number === "(15)";
 
   if (isPrimaryImage) {
     return (
@@ -708,7 +712,8 @@ function ConceptCardWrapper({
   const isWideMobile =
     concept.number === "(05)" ||
     concept.number === "(08)" ||
-    concept.number === "(14)";
+    concept.number === "(14)" ||
+    concept.number === "(15)";
 
   return (
     <div
@@ -723,6 +728,12 @@ function ConceptCardWrapper({
 function ConceptsMobileLayout() {
   return (
     <div className="space-y-4 lg:hidden">
+      <ConceptCardWrapper
+        concept={primaryByNumber["(15)"]}
+        className="col-span-2 w-full"
+        mobileCentered={false}
+      />
+
       <div className="grid w-full grid-cols-2 gap-4">
         <ConceptCardWrapper concept={primaryByNumber["(01)"]} mobileCentered={false} />
         <ConceptCardWrapper concept={primaryByNumber["(02)"]} mobileCentered={false} />
@@ -781,6 +792,9 @@ function ConceptsDesktopLayout() {
 
   return (
     <div className="hidden lg:flex lg:flex-col lg:gap-6">
+      {/* Wishlist на всю ширину, первым */}
+      {card("(15)")}
+
       {/* 2 мобильных экрана */}
       <div className="grid grid-cols-2 items-start gap-6">
         {card("(04)")}
