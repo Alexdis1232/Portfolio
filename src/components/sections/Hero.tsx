@@ -33,8 +33,9 @@ export function Hero() {
           className="hero-title w-full text-left text-[clamp(28px,8vw,54px)] font-normal leading-[1.1] text-[#0F0F0F] [text-wrap:pretty] sm:text-center sm:text-[44px] lg:text-left lg:text-[clamp(24px,3.5vh,32px)]"
           style={{ fontFamily: "'Sexsmith', serif", letterSpacing: "0.01em" }}
         >
-          Продуктовый дизайнер с 3 годами опыта в B2C и B2B продуктах в сферах{" "}
-          <span className="whitespace-nowrap">e-Commerce</span> и Pettech. Работаю над приложением Faberlic, ранее — в студии AGIMA с брендом Mars.
+          {/* Неразрывные пробелы держат предлоги и союзы вместе со следующим словом */}
+          Продуктовый дизайнер с{"\u00A0"}3{"\u00A0"}годами опыта в{"\u00A0"}B2C и{"\u00A0"}B2B продуктах в{"\u00A0"}сферах{" "}
+          <span className="whitespace-nowrap">e-Commerce</span> и{"\u00A0"}Pettech. Работаю над{"\u00A0"}приложением Faberlic, ранее{"\u00A0"}— в{"\u00A0"}студии AGIMA с{"\u00A0"}брендом Mars.
         </LoadFadeInH1>
       </div>
     </section>
