@@ -72,10 +72,17 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
       : Math.max(FIXED_MIN_CARD, full * SCALE);
   const w = box ? (mobile ? box.w : box.w * SCALE) : 0;
   // Запас по высоте на поворот и тень; когда карточки упёрлись в минимум (низкий экран), запас чуть меньше
-  const pad = mobile ? 56 : full * SCALE < FIXED_MIN_CARD ? 36 : Math.round(56 * SCALE);
+  const pad = mobile
+    ? 56
+    : full * SCALE < FIXED_MIN_CARD
+      ? 36
+      : Math.round(56 * SCALE);
   // Шаг веера: 5 карточек занимают ширину колонки, края могут немного выходить за неё
   const spread = box
-    ? Math.max(card * 0.2, Math.min(card * 0.5, (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4))
+    ? Math.max(
+        card * 0.2,
+        Math.min(card * 0.5, (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
+      )
     : 0;
 
   return (
@@ -86,14 +93,14 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
           ? "flex w-full justify-center pt-10 lg:hidden"
           : "hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
       }
-      style={{ minHeight: (mobile ? 0 : FIXED_MIN_CARD) + 56 + CAPTION_H }}
+      style={{ minHeight: mobile ? 0 : FIXED_MIN_CARD + 56 + CAPTION_H }}
     >
       {box && card > 0 && (
         <div
           className="relative"
           style={{
             width: Math.round(w),
-            height: Math.round(card) + pad + CAPTION_H,
+            height: Math.round(card) + pad + (mobile ? 0 : CAPTION_H),
           }}
         >
           <BounceCards
@@ -109,11 +116,14 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
             pushDistance={Math.round(Math.max(spread * 0.8, card * 0.18))}
             hoverScale={1.08}
           />
-          <span
-            className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[34px] leading-none text-neutral-700`}
-          >
-            hiking lover
-          </span>
+          {/* Подпись только на десктопе; на мобилке её нет */}
+          {!mobile && (
+            <span
+              className={`${handwritten.className} pointer-events-none absolute bottom-0 right-0 -rotate-3 select-none text-[34px] leading-none text-neutral-700`}
+            >
+              hiking lover
+            </span>
+          )}
         </div>
       )}
     </div>
