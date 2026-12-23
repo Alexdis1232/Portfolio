@@ -16,6 +16,10 @@ const PHOTOS = [5, 10, 7, 9, 8].map((n) => `/photos/photo-${n}.jpg`);
 
 const MAX_CARD = 320;
 const MIN_CARD = 64;
+/** Меньше этого карточки на десктопе не становятся (размер, который Александра зафиксировала 23.12 на Маке) */
+const FIXED_MIN_CARD = 114;
+/** Мобилка: карточки внизу страницы перед «Связаться со мной», размер от ширины экрана */
+const MOBILE_MAX_CARD = 150;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
 /** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,8; на ноутбуках размер прежний */
@@ -28,7 +32,7 @@ const LARGE_SCREEN = "(min-width: 1800px)";
  * Чем больше карточки, тем сильнее они перекрываются, чтобы веер оставался шириной примерно с колонку.
  * Блок привязан к низу колонки: на высоких экранах лишнее место остаётся над фото.
  */
-export function PhotoCards() {
+export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
   // Фото начинают грузиться сразу с HTML, чтобы карточки появились без задержки
   PHOTOS.forEach((src) => preload(src, { as: "image" }));
 
@@ -56,35 +60,46 @@ export function PhotoCards() {
     return () => ro.disconnect();
   }, []);
 
-  // Высота карточки = свободная высота блока (минус запас на поворот и тень), в пределах MIN..MAX
+  // Десктоп: высота карточки = свободная высота блока (минус запас на поворот и тень), в пределах MIN..MAX,
+  // но не меньше FIXED_MIN_CARD. Мобилка: размер от ширины экрана.
   const full = box
     ? Math.max(MIN_CARD, Math.min(MAX_CARD, box.h - 56 - CAPTION_H))
     : 0;
-  const card = full * SCALE;
-  const w = box ? box.w * SCALE : 0;
+  const card = !box
+    ? 0
+    : mobile
+      ? Math.min(MOBILE_MAX_CARD, box.w / 2.6)
+      : Math.max(FIXED_MIN_CARD, full * SCALE);
+  const w = box ? (mobile ? box.w : box.w * SCALE) : 0;
+  // Запас по высоте на поворот и тень; когда карточки упёрлись в минимум (низкий экран), запас чуть меньше
+  const pad = mobile ? 56 : full * SCALE < FIXED_MIN_CARD ? 36 : Math.round(56 * SCALE);
   // Шаг веера: 5 карточек занимают ширину колонки, края могут немного выходить за неё
   const spread = box
-    ? Math.max(card * 0.2, Math.min(card * 0.5, (w + 100 * SCALE - card * 1.1) / 4))
+    ? Math.max(card * 0.2, Math.min(card * 0.5, (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4))
     : 0;
 
   return (
     <div
       ref={ref}
-      className="hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
-      style={{ minHeight: MIN_CARD + 56 + CAPTION_H }}
+      className={
+        mobile
+          ? "flex w-full justify-center pt-10 lg:hidden"
+          : "hidden lg:flex lg:flex-1 lg:items-end lg:justify-center"
+      }
+      style={{ minHeight: (mobile ? 0 : FIXED_MIN_CARD) + 56 + CAPTION_H }}
     >
       {box && card > 0 && (
         <div
           className="relative"
           style={{
             width: Math.round(w),
-            height: Math.round(card) + Math.round(56 * SCALE) + CAPTION_H,
+            height: Math.round(card) + pad + CAPTION_H,
           }}
         >
           <BounceCards
             images={PHOTOS}
             containerWidth={Math.round(w)}
-            containerHeight={Math.round(card) + Math.round(56 * SCALE)}
+            containerHeight={Math.round(card) + pad}
             cardSize={Math.round(card)}
             spread={Math.round(spread)}
             rotation={8}

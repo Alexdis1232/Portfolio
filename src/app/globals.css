@@ -82,6 +82,14 @@ body {
     }
   }
 
+  /* Низкий экран: фото-карточки не уменьшаются меньше минимума, поэтому колонке нужны отступы поменьше */
+  @media (min-width: 1360px) and (max-height: 800px) {
+    .home-left {
+      padding-top: 24px;
+      padding-bottom: 12px;
+    }
+  }
+
   .home-left::-webkit-scrollbar {
     display: none;
   }

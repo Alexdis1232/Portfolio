@@ -20,6 +20,7 @@ export default function Home() {
         <Concepts />
         {/* На мобилке нет таббара, поэтому контакты остаются внизу страницы */}
         <div className="lg:hidden">
+          <PhotoCards mobile />
           <Contact />
         </div>
       </HomeRightColumn>
