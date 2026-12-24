@@ -70,7 +70,8 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
     : mobile
       ? Math.min(MOBILE_MAX_CARD, box.w / 2.6)
       : Math.max(FIXED_MIN_CARD, full * SCALE);
-  const w = box ? (mobile ? box.w : box.w * SCALE) : 0;
+  // Веер всегда во всю ширину колонки; на больших мониторах карточки меньше, но расходятся шире
+  const w = box ? box.w : 0;
   // Запас по высоте на поворот и тень; когда карточки упёрлись в минимум (низкий экран), запас чуть меньше
   const pad = mobile
     ? 56
@@ -81,7 +82,7 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
   const spread = box
     ? Math.max(
         card * 0.2,
-        Math.min(card * 0.5, (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
+        Math.min(card * (large ? 0.9 : 0.5), (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
       )
     : 0;
 
