@@ -22,9 +22,12 @@ const FIXED_MIN_CARD = 114;
 const MOBILE_MAX_CARD = 150;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
-/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,6; на ноутбуках размер прежний */
-const LARGE_SCALE = 0.6;
+/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,7; на ноутбуках размер прежний */
+const LARGE_SCALE = 0.7;
 const LARGE_SCREEN = "(min-width: 1800px)";
+/** На больших мониторах размер фото почти постоянный: от 150 до 180px, чтобы на низком широком окне веер не превращался в узкую полоску */
+const LARGE_MIN_CARD = 150;
+const LARGE_MAX_CARD = 180;
 
 /**
  * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
@@ -71,7 +74,9 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
     ? 0
     : mobile
       ? Math.min(MOBILE_MAX_CARD, box.w / 2.6)
-      : Math.max(FIXED_MIN_CARD, full * SCALE);
+      : large
+        ? Math.max(LARGE_MIN_CARD, Math.min(LARGE_MAX_CARD, full * SCALE))
+        : Math.max(FIXED_MIN_CARD, full * SCALE);
   // Веер всегда во всю ширину колонки; на больших мониторах карточки меньше, но расходятся шире
   const w = box ? box.w : 0;
   // Запас по высоте на поворот и тень; когда карточки упёрлись в минимум (низкий экран), запас чуть меньше
@@ -84,7 +89,7 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
   const spread = box
     ? Math.max(
         card * 0.2,
-        Math.min(card * (large ? 0.9 : 0.5), (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
+        Math.min(card * (large ? 0.6 : 0.5), (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
       )
     : 0;
 
