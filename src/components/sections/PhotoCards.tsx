@@ -48,6 +48,8 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
     return () => mq.removeEventListener("change", update);
   }, []);
   const SCALE = large ? LARGE_SCALE : 1;
+  // На больших мониторах фото чуть выше подписи, чтобы «hiking lover» не прилипала
+  const CAPTION_GAP = large ? 16 : 0;
 
   useEffect(() => {
     const el = ref.current;
@@ -101,7 +103,7 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
           className="relative"
           style={{
             width: Math.round(w),
-            height: Math.round(card) + pad + (mobile ? 0 : CAPTION_H),
+            height: Math.round(card) + pad + (mobile ? 0 : CAPTION_H + CAPTION_GAP),
           }}
         >
           <BounceCards
