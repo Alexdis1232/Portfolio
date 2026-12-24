@@ -26,6 +26,9 @@ function isCoarsePointerDevice() {
 /**
  * Plays the hero video only while at least half of it is on screen: it starts
  * from the beginning each time it scrolls into view and pauses when it leaves.
+ * Works the same on phones: the video is forced muted + inline (iOS Safari only
+ * lets muted inline videos start without a tap), and if the browser still
+ * refuses to start it (e.g. iPhone Low Power Mode) it retries on the next touch.
  */
 function useScrollPlayback() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -33,16 +36,40 @@ function useScrollPlayback() {
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+
+    let visible = false;
     let wasHidden = true;
+    let waitingForGesture = false;
+
+    const retryOnGesture = () => {
+      waitingForGesture = false;
+      if (visible) void video.play().catch(() => {});
+    };
+
+    const start = () => {
+      video.play().catch(() => {
+        if (waitingForGesture) return;
+        waitingForGesture = true;
+        window.addEventListener("touchend", retryOnGesture, { once: true, passive: true });
+        window.addEventListener("click", retryOnGesture, { once: true });
+      });
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio >= 0.5) {
+          visible = true;
           if (wasHidden) video.currentTime = 0;
           wasHidden = false;
-          void video.play().catch(() => {});
+          start();
         } else {
+          visible = false;
           video.pause();
           if (!entry.isIntersecting) wasHidden = true;
         }
@@ -50,7 +77,11 @@ function useScrollPlayback() {
       { threshold: [0, 0.5] },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("touchend", retryOnGesture);
+      window.removeEventListener("click", retryOnGesture);
+    };
   }, []);
 
   return ref;
