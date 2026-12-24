@@ -22,9 +22,12 @@ const FIXED_MIN_CARD = 114;
 const MOBILE_MAX_CARD = 150;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
-/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,8; на ноутбуках размер прежний */
-const LARGE_SCALE = 0.8;
+/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,7; на ноутбуках размер прежний */
+const LARGE_SCALE = 0.7;
 const LARGE_SCREEN = "(min-width: 1800px)";
+/** На больших мониторах размер фото почти постоянный: от 150 до 180px, чтобы на низком широком окне веер не превращался в узкую полоску */
+const LARGE_MIN_CARD = 150;
+const LARGE_MAX_CARD = 180;
 
 /**
  * Bounce Cards (React Bits) в самом низу левой колонки главной, под «Карьерой», только десктоп.
@@ -48,6 +51,8 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
     return () => mq.removeEventListener("change", update);
   }, []);
   const SCALE = large ? LARGE_SCALE : 1;
+  // На больших мониторах фото чуть выше подписи, чтобы «hiking lover» не прилипала
+  const CAPTION_GAP = large ? 16 : 0;
 
   useEffect(() => {
     const el = ref.current;
@@ -69,8 +74,11 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
     ? 0
     : mobile
       ? Math.min(MOBILE_MAX_CARD, box.w / 2.6)
-      : Math.max(FIXED_MIN_CARD, full * SCALE);
-  const w = box ? (mobile ? box.w : box.w * SCALE) : 0;
+      : large
+        ? Math.max(LARGE_MIN_CARD, Math.min(LARGE_MAX_CARD, full * SCALE))
+        : Math.max(FIXED_MIN_CARD, full * SCALE);
+  // Веер всегда во всю ширину колонки; на больших мониторах карточки меньше, но расходятся шире
+  const w = box ? box.w : 0;
   // Запас по высоте на поворот и тень; когда карточки упёрлись в минимум (низкий экран), запас чуть меньше
   const pad = mobile
     ? 56
@@ -81,7 +89,7 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
   const spread = box
     ? Math.max(
         card * 0.2,
-        Math.min(card * 0.5, (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
+        Math.min(card * (large ? 0.6 : 0.5), (w + (mobile ? 0 : 100 * SCALE) - card * 1.1) / 4),
       )
     : 0;
 
@@ -100,7 +108,7 @@ export function PhotoCards({ mobile = false }: { mobile?: boolean }) {
           className="relative"
           style={{
             width: Math.round(w),
-            height: Math.round(card) + pad + (mobile ? 0 : CAPTION_H),
+            height: Math.round(card) + pad + (mobile ? 0 : CAPTION_H + CAPTION_GAP),
           }}
         >
           <BounceCards
