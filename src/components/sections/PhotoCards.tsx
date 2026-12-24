@@ -22,8 +22,8 @@ const FIXED_MIN_CARD = 114;
 const MOBILE_MAX_CARD = 150;
 /** Место под подпись «hiking lover» под карточками */
 const CAPTION_H = 20;
-/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,8; на ноутбуках размер прежний */
-const LARGE_SCALE = 0.8;
+/** На больших мониторах (ширина окна от LARGE_SCREEN) карточки уменьшены до 0,6; на ноутбуках размер прежний */
+const LARGE_SCALE = 0.6;
 const LARGE_SCREEN = "(min-width: 1800px)";
 
 /**
